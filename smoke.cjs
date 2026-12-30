@@ -20,7 +20,7 @@ const assert = require("node:assert/strict");
     };
     const state = () =>
       page.evaluate(() => JSON.parse(localStorage.getItem("peachy-place-v1")));
-    await page.goto("http://127.0.0.1:3000");
+    await page.goto(process.env.GAME_URL || "http://127.0.0.1:3000");
     await page.mouse.move(630, 460);
     await page.mouse.down();
     await page.mouse.move(560, 470);
@@ -52,7 +52,7 @@ const assert = require("node:assert/strict");
     await page.reload();
     assert.deepEqual((await state()).badges, [1, 0, 0]);
     assert.equal((await state()).shirt, 3);
-    await click("Pairs");
+    await click("Arcade", "Pairs");
     const cards = await page.evaluate(() => deck);
     for (const card of new Set(cards)) {
       await click(

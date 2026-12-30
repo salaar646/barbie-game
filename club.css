@@ -1,0 +1,344 @@
+#club,
+#location {
+  position: fixed;
+  z-index: 1;
+  right: 2.3%;
+  top: 118px;
+}
+#club,
+#location button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  text-align: left;
+  padding: 8px 17px 12px 8px;
+}
+#club {
+  background: #ffedac;
+  box-shadow:
+    inset 0 -5px #ffbd77,
+    0 4px var(--ink);
+}
+#club svg,
+#location svg {
+  width: 44px;
+}
+#location {
+  top: 204px;
+}
+#location button {
+  background: #b3efda;
+  box-shadow:
+    inset 0 -5px #80dbc4,
+    0 4px var(--ink);
+}
+button svg {
+  pointer-events: none;
+}
+#toast {
+  max-width: 90vw;
+  width: max-content;
+  font-size: 16px;
+}
+#heading {
+  position: sticky;
+  top: -18px;
+  background: #fff5e9;
+  z-index: 3;
+  padding: 6px 0;
+}
+#model {
+  top: 42px;
+}
+dialog {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+dialog:not([data-view="Style"], [data-view="Decor"]) {
+  max-height: 90dvh;
+}
+section {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.Home svg {
+  height: auto;
+}
+.Club button svg {
+  height: 56px;
+}
+.club-banner,
+.runway,
+.pin {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  border-radius: 22px;
+  gap: 10px;
+  padding: 10px;
+  font-size: 21px;
+}
+.club-banner svg {
+  width: 28%;
+  height: 76px;
+}
+.club-banner small:first-child,
+.runway small:first-child {
+  letter-spacing: 1.4px;
+  font-size: 11px;
+}
+.club-banner small {
+  color: var(--ink);
+}
+.pin,
+.lagoon,
+.specimen {
+  background: #ffe5d7;
+  border-radius: 20px;
+}
+.pin {
+  font-size: 16px;
+  padding: 10px;
+}
+.pin svg {
+  width: 16%;
+  height: 52px;
+}
+.pin div {
+  flex: 1;
+}
+.pin button {
+  padding: 8px 12px 12px;
+}
+.pin progress {
+  width: 100%;
+  accent-color: var(--rose);
+  height: 10px;
+}
+.pin small,
+.specimen small {
+  font-size: 12px;
+}
+.outfit {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+}
+.outfit span {
+  font-size: 14px;
+}
+.runway {
+  background: linear-gradient(130deg, #fed6ea, #ead6ff);
+  font-size: 18px;
+}
+.runway svg {
+  height: 165px;
+  width: 42%;
+  background: radial-gradient(
+    ellipse at 50% 94%,
+    #ac79cf59 0 17%,
+    transparent 18%
+  );
+  padding-bottom: 7px;
+}
+.met {
+  color: #006445;
+}
+.feedback {
+  background: #a1ebdb;
+  border-radius: 16px;
+  padding: 6px;
+}
+.lagoon {
+  background: linear-gradient(#b8ecff, #b2f2dc);
+  min-height: 160px;
+  display: grid;
+  place-content: center;
+  padding: 12px;
+}
+.lagoon svg {
+  height: 80px;
+}
+.lagoon small {
+  color: #416362;
+}
+.specimen {
+  text-align: center;
+  display: grid;
+  align-content: center;
+  padding: 10px 2px;
+  font-size: 14px;
+}
+.specimen b {
+  font-size: 34px;
+  opacity: 0.6;
+}
+.reel {
+  position: relative;
+  height: 44px;
+  background: #ffe09e;
+  border: 3px solid var(--ink);
+  border-radius: 30px;
+  overflow: hidden;
+}
+.reel div {
+  position: absolute;
+  height: 100%;
+  background: #70e8bf;
+  border-inline: 2px solid var(--ink);
+}
+#float {
+  width: 18px;
+  height: 30px;
+  border: 3px solid var(--ink);
+  position: absolute;
+  top: 4px;
+  background: linear-gradient(#ff5372 50%, white 50%);
+  border-radius: 14px;
+  transform: translateX(-50%);
+}
+.spots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 680px), (max-height: 560px) {
+  #club,
+  #location button {
+    padding: 4px 9px 8px 4px;
+    font-size: 13px;
+  }
+  #club {
+    top: 72px;
+  }
+  #location {
+    top: 142px;
+  }
+  #club svg,
+  #location svg {
+    width: 32px;
+  }
+  #heading {
+    font-size: 23px;
+    margin-bottom: 6px;
+    top: -12px;
+  }
+  #heading > svg {
+    width: 38px;
+  }
+  dialog {
+    margin: auto;
+    padding: 12px;
+  }
+  dialog[data-view="Style"],
+  dialog[data-view="Decor"] {
+    margin: auto auto 2dvh;
+    max-height: 70dvh;
+  }
+  .Club button svg {
+    height: 44px;
+  }
+  section button {
+    font-size: 14px;
+  }
+  section small {
+    font-size: 12px;
+  }
+  section {
+    gap: 10px 8px;
+  }
+  #model svg {
+    height: 96px;
+  }
+}
+@media (max-height: 560px) {
+  #club {
+    top: 65px;
+  }
+  #location {
+    top: 126px;
+  }
+  dialog {
+    margin: auto 2vw auto auto;
+  }
+  dialog[data-view="Style"],
+  dialog[data-view="Decor"] {
+    max-height: 92dvh;
+    margin: auto 2vw auto auto;
+    width: min(49vw, 420px);
+  }
+  #model {
+    display: none;
+  }
+  #heading {
+    position: relative;
+    top: 0;
+  }
+}
+@media (max-width: 390px) {
+  #brand {
+    letter-spacing: -1px;
+    font-size: 17px;
+  }
+  #wallet {
+    font-size: 13px;
+  }
+  #wallet svg {
+    width: 20px;
+  }
+  #tools {
+    gap: 4px;
+  }
+  .pin button {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 340px) {
+  #brand {
+    font-size: 15px;
+  }
+  .runway small {
+    font-size: 11px;
+  }
+}
+.chapter {
+  background: linear-gradient(#ffe3cf, #ffd5df);
+  padding: 16px;
+  border-radius: 22px;
+}
+.chapter button {
+  width: 95%;
+}
+.companions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.companions div {
+  align-content: center;
+  background: #ffe1d4;
+  border-radius: 20px;
+}
+.companions button {
+  font-size: 13px;
+  padding: 0 2px 12px;
+}
+.companions svg {
+  height: 52px;
+}
+.companions strong {
+  font-size: 24px;
+}
+.Stories p {
+  font-size: 15px;
+}
+@media (max-height: 420px) {
+  .lagoon {
+    min-height: auto;
+    padding: 6px;
+  }
+  .lagoon svg {
+    display: none;
+  }
+}

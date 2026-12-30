@@ -183,7 +183,7 @@ const cat = (c = "#ffbf72") =>
   e(-4, 14, 4, 2, ink) +
   e(-22, 69, 15, 9, white) +
   e(10, 69, 15, 9, white);
-const avatar = (skin, hair, shirt, skirt, style, hat) => {
+const avatar = (skin, hair, shirt, skirt, style, hat, motif = heart(white)) => {
   const leg =
     r(-36, 94, 30, 81, skin, 14) +
     r(-37, 144, 32, 32, white, 7) +
@@ -204,7 +204,7 @@ const avatar = (skin, hair, shirt, skirt, style, hat) => {
       skirt,
     ) +
     p("M-28 88L-34 115M0 88V117M28 88L34 115", none, ink, 3) +
-    g(-20, 32, heart(white), 0.4) +
+    g(-20, 32, motif, 0.4) +
     side(e(-79, -22, 16, 19, skin) + e(-83, -4, 6, 7, gold)) +
     e(0, -48, 84, 81, skin) +
     side(

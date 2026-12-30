@@ -1,0 +1,8 @@
+*.p12
+*.jks
+*.keystore
+*.idsig
+local.properties
+.gradle/
+.peachy-signing/
+node_modules/

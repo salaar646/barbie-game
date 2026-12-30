@@ -1,29 +1,50 @@
 # Peachy Place
 
-A single-player browser dollhouse. The four runtime files are index.html, style.css, art.js and game.js. No build, accounts, remote assets, analytics, ad SDKs or server-side storage are required.
+A single-player browser and Android game about making a home, growing flowers and meeting friends. Play offline with no accounts, advertising or purchases.
 
-## Play or deploy
+**[Get the signed Android test APK](downloads/Peachy-Place.apk?raw=true)** for Android 10 or later with a current Android System WebView. See the [Android guide](android/README.md) for installation, signing and device testing. This is a test build for direct sharing.
 
-Run `python3 -m http.server 3000 --bind 127.0.0.1` in this folder and open the root page on port 3000. For production, extract the deployment ZIP and upload its four files together to the public directory of an HTTPS static host. Keep index.html at the root of that directory. A subdirectory works too. Keep source notes, tests and Git metadata outside the public directory.
+## Start playing
 
-Use Home to visit all three rooms. Drag the character or tap to change outfits. Swipe the background on narrow screens. Tap the kitten or an invited friend. Use the cards at the top to play Pairs. The camera downloads a PNG. Sound controls button tones.
+Use the Club calendar in the upper right. Tap any daily task to open its activity. Your trail changes at local midnight and weekly goals reset on Monday. Claim completed rewards in Club before the reset. Lifetime pins, purchases, pets, locations, outfits and high scores carry over. The calendar uses the device clock.
 
-The clipboard lists eight repeatable wishes. Each gives five stars, with another 25 for a full set. Extra colors cost ten stars each and stay unlocked. Completing Pairs gives ten stars, plus five for finishing within ten turns. Make a dish by tapping the shapes from left to right. A wrong tap resets the sequence. Invite a friend, visit their favorite room and give them their favorite dish to earn twelve stars and a pin.
+| Place | What to try |
+| --- | --- |
+| Garden | Grow nine varieties. Different flowers in all three pots give a double harvest on the first pick. Build a collection of 165 bouquets. Deliver orders to unlock more seeds. |
+| Pier | Choose a spot and lure, cast and reel in when the float enters the mint zone. Upgrade the rod and collect 24 species. |
+| Arcade | Rotate tiles to connect the garden in Bloom Links, merge fruit in Fruit Cascade or match cards in Pairs. |
+| Studio | Cycle pieces to match the style brief. Use Style to save and recall three outfit combinations. |
+| Shop | Spend stars and club stamps on 15 decorative pieces. Tap a room preview to place an item, adjust its size and tilt, or remove it. |
+| Pals | Invite Lumi, Rio or Nori. Read their pet stories to unlock Clover, Toffee and Pip. |
+| Cook | Tap symbols in order to make a treat. Give Lumi a peach tart in the lounge, Rio a berry pop in the kitchen or Nori a star cake on the rooftop. |
 
-| Friend | Dish | Destination |
-| --- | --- | --- |
-| Lumi | Peach tart | Lounge |
-| Rio | Berry pop | Kitchen |
-| Nori | Star cake | Rooftop |
+Use Home to change locations. Swipe the background on narrow screens. Drag your character to move, tap your pet to say hello and use the camera to keep a photo. Complete all eight wishes for a level bonus. Pins have repeatable milestones, so stars and stamps are available even after a trail is finished.
 
-Progress lives in browser localStorage under peachy-place-v1. Clearing site data erases the save. Browsers, domains and devices have separate saves. A private window is useful for testing a fresh start.
+## Run and distribute
 
-## Maintenance
+From the project folder run the following for local development.
 
-art.js contains the SVG drawing primitives, avatar and room compositions. game.js holds state, interactions and rewards. Change the save key or migrate old data when changing the state schema.
+```sh
+python3 -m http.server 3000 --bind 127.0.0.1
+```
 
-With the local server running and Playwright available, run `node smoke.cjs`. Set CHROMIUM to your browser executable if it differs from /usr/bin/chromium. The test uses a fresh browser profile and checks level progression, spending, persistence, matching, gifts, photo output and a phone viewport.
+Open the root page on port 3000. Game files have no external dependencies. To create a web distribution run `python3 bundle.py`. It writes `Peachy-Place-deploy.zip` and `Play-Peachy-Place.html` beside the project folder. Publish the extracted ZIP at the root of a static HTTPS site. The single HTML file is for offline browser play. The Android app contains its own copy of the web game.
 
-## Release considerations
+Saves use localStorage under `peachy-place-v1`. The new features keep earlier browser progress at the same origin. Browser profiles, devices and Android installations have separate saves. Removing the app or clearing site data deletes that local progress.
 
-The deployment contains custom code and vector artwork with system font fallbacks and synthesized interface tones. No third-party game assets or licensed character art are bundled. Peachy Place is a working title. Check trademarks and rights in the markets where you plan to release. Review hosting logs and applicable child privacy requirements before public launch. Test real touch devices, Safari and assistive technologies before marketing broad compatibility. The game has no native mobile packaging, cloud sync or multiplayer.
+## Test
+
+With Playwright and Chromium available, leave the local server running and run the following in a second terminal.
+
+```sh
+node smoke.cjs
+node club-smoke.cjs
+node pier-smoke.cjs
+node android/check-assets.cjs downloads/Peachy-Place.apk
+```
+
+Set `GAME_URL` to use a different development server and `CHROMIUM` to override the Chromium executable. Each test starts a fresh profile. The APK test opens the bundled assets in offline Chromium with a simulated native photo handoff. Installation and native behavior require separate device checks.
+
+## Before wider distribution
+
+The test APK uses a private signing key kept outside Git. Keep a secure backup and use the same key for in-place updates. Review naming and branding, test accessibility and touch interaction on real devices, and evaluate hosting logs and applicable privacy requirements before a public launch.
