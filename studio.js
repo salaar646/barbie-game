@@ -178,6 +178,12 @@ const studio = (() => {
       note = "";
     }
     if (k === "cycle") {
+      // Keep the tapped control under the finger, even if feedback disappears.
+      const controlY = () =>
+        panel
+          .querySelector('[data-act="studio:cycle:' + i + '"]')
+          .getBoundingClientRect().top;
+      const previousY = controlY();
       const key = fields[i];
       let next = draft[key];
       do {
@@ -185,6 +191,9 @@ const studio = (() => {
       } while (next > 2 && !s.owned.includes(key + next));
       draft[key] = next;
       note = "";
+      show("Studio");
+      modal.scrollTop += controlY() - previousY;
+      return;
     }
     if (k === "enter") {
       const brief = requirements();

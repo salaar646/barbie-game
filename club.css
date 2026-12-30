@@ -262,6 +262,12 @@ section {
   dialog {
     margin: auto 2vw auto auto;
   }
+  #heading {
+    position: relative;
+    top: 0;
+  }
+}
+@media (min-width: 480px) and (max-height: 560px) {
   dialog[data-view="Style"],
   dialog[data-view="Decor"] {
     max-height: 92dvh;
@@ -269,11 +275,23 @@ section {
     width: min(49vw, 420px);
   }
   #model {
-    display: none;
+    display: grid;
+    place-items: center;
+    position: fixed;
+    inset: 12dvh auto 12dvh 4vw;
+    width: 41vw;
+    border: 3px solid var(--ink);
+    box-shadow: 0 5px var(--ink);
+    background:
+      radial-gradient(ellipse 24% 4% at 50% 89%, #dcb9e7 98%, transparent 100%),
+      linear-gradient(#ffebd9, #ffccdc);
+    pointer-events: none;
   }
-  #heading {
-    position: relative;
-    top: 0;
+  #model svg {
+    height: 64dvh;
+  }
+  body:has(dialog[open][data-view="Style"]) [data-drag] {
+    visibility: hidden;
   }
 }
 @media (max-width: 390px) {
