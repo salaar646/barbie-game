@@ -1,0 +1,113 @@
+dialog[data-view="Stories"] {
+  width: min(94vw, 486px);
+  margin: auto;
+  max-height: 94dvh;
+}
+section.Stories {
+  gap: 11px 8px;
+}
+.Stories > button:not(.wide) {
+  font-size: clamp(13px, 3.8vw, 16px);
+  padding: 5px 2px 10px;
+}
+.Stories > button:not(.wide) svg {
+  height: clamp(47px, 8dvh, 74px);
+}
+.Stories .story-tour {
+  color: #a04f69;
+  font-size: 14px;
+  margin: 3px auto 0;
+}
+.Stories .story-tour ~ button:not(.wide) small {
+  color: var(--ink);
+  font-size: clamp(10px, 2.6vw, 12px);
+}
+.Stories .story-tour ~ button:not(.active):not(.wide) {
+  background: linear-gradient(#e3dbff, #fff3f4);
+}
+.Stories .story-tour ~ button[data-act="story:open:4"]:not(.active) {
+  background: linear-gradient(#aff4f0, #fff6f5);
+}
+.Stories .story-tour ~ button[data-act="story:open:5"]:not(.active) {
+  background: linear-gradient(#ffe0aa, #fff6f5);
+}
+.Stories .chapter {
+  padding: 12px 10px 16px;
+  margin-top: 5px;
+}
+.Stories .chapter small {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.Stories .chapter p {
+  line-height: 1.35;
+  margin: 7px auto 11px;
+  font-size: clamp(13px, 3.5vw, 15px);
+}
+.Stories .companions small {
+  font-size: clamp(10px, 2.7vw, 13px);
+}
+.Stories .companions button {
+  font-size: clamp(11px, 2.7vw, 14px);
+}
+.Stories .companions {
+  row-gap: 11px;
+}
+@media (max-height: 550px) and (min-width: 560px) {
+  dialog[data-view="Stories"] {
+    width: min(95vw, 750px);
+  }
+  section.Stories {
+    grid-template-columns: repeat(3, 1fr) minmax(235px, 1.8fr);
+    row-gap: 9px;
+  }
+  .Stories .story-tour {
+    grid-column: 1/4;
+  }
+  .Stories .chapter {
+    grid-column: 4;
+    grid-row: 1/4;
+    margin: 0;
+    align-self: center;
+  }
+  .Stories .chapter h3 {
+    font-size: 16px;
+  }
+  .Stories .chapter p {
+    font-size: 13px;
+  }
+  .Stories > button:not(.wide) svg {
+    height: 38px;
+  }
+  .Stories .companions {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+@media (max-width: 360px), (max-height: 365px) {
+  dialog[data-view="Stories"] #heading {
+    padding: 0;
+    margin-bottom: 4px;
+  }
+  section.Stories {
+    gap: 8px 6px;
+  }
+  .Stories > button:not(.wide) {
+    font-size: 13px;
+  }
+  .Stories > button:not(.wide) svg {
+    height: 39px;
+  }
+  .Stories .story-tour {
+    font-size: 13px;
+  }
+  .Stories .story-tour ~ button:not(.wide) small {
+    font-size: 10px;
+  }
+  .Stories .chapter {
+    padding: 8px 7px 13px;
+  }
+  .Stories .chapter h3 {
+    font-size: 16px;
+  }
+}

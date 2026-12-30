@@ -1,0 +1,128 @@
+svg.room-window {
+  width: 478px;
+  height: 401px;
+}
+#themes {
+  background: linear-gradient(145deg, #fffaf3 49%, var(--tint-room));
+  box-shadow:
+    inset 0 -5px var(--accent),
+    0 4px var(--ink);
+}
+#brand {
+  color: var(--trim);
+}
+nav button:not([data-act="Tour"]) {
+  background: linear-gradient(
+    #fff 55%,
+    color-mix(in srgb, var(--accent) 27%, var(--paper))
+  );
+  box-shadow:
+    inset 0 -5px var(--accent),
+    0 4px var(--ink);
+}
+.Themes {
+  display: flex;
+  flex-direction: column;
+}
+.swatches,
+.airs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px 10px;
+}
+.swatches button {
+  padding: 5px 5px 12px;
+  border-radius: 20px;
+}
+.swatches svg {
+  height: auto;
+  border-radius: 13px;
+  margin-bottom: 6px;
+}
+.airs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 15px;
+  padding: 6px 2px 10px;
+}
+.airs svg {
+  height: 32px;
+  width: 32px;
+  border-radius: 50%;
+  background: #9bc7ef;
+}
+.theme-tools {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+.theme-tools button {
+  width: 45%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #stage .weather > g > g {
+    animation: fall linear infinite both;
+  }
+  #stage .weather.rise > g > g {
+    animation-direction: reverse;
+  }
+  @keyframes fall {
+    0% {
+      transform: translate(0, -105px);
+      opacity: 0;
+    }
+    25% {
+      opacity: 0.95;
+    }
+    48% {
+      transform: translate(29px, 5px);
+    }
+    75% {
+      opacity: 0.9;
+    }
+    100% {
+      transform: translate(0, 110px);
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 590px) {
+  .Themes {
+    gap: 6px;
+  }
+  .Themes p {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .swatches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .swatches,
+  .airs {
+    gap: 9px 6px;
+  }
+  .swatches button,
+  .airs button {
+    font-size: 13px;
+    padding: 2px 2px 7px;
+    border: 2px solid;
+    border-radius: 14px;
+  }
+  .swatches svg {
+    margin-bottom: 3px;
+    border-radius: 10px;
+    height: clamp(48px, 8.5dvh, 94px);
+    width: 100%;
+  }
+  .airs button {
+    flex-direction: column;
+    gap: 1px;
+    font-size: clamp(11px, 3vw, 14px);
+  }
+  .airs svg {
+    height: 24px;
+    width: 24px;
+  }
+}

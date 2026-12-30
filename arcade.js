@@ -391,41 +391,153 @@ const arcade = (() => {
   function header(title, subtitle) {
     return `<div class="ac-title">${title}<span>${subtitle}</span></div>`;
   }
+  // Compact game posters. Each scene frames the same artwork used in the game.
+  const twinkle = (x, y, k, color = white) =>
+    g(
+      x,
+      y,
+      p("M0 -14Q1 -2 11 0Q1 2 0 14Q-1 2 -11 0Q-1 -2 0 -14Z", color, none),
+      k,
+    );
+  const stageArt = {
+    cove:
+      p("M-242 83H-70Q12 50 78 88T246 81H425V149H-242Z", "#45b4ca", none) +
+      repeat(6, (i) => {
+        const x = [19, 41, 32, 159, 175, 142][i],
+          y = [48, 23, 76, 60, 28, 31][i];
+        return (
+          e(x, y, 8 - (i % 3), 8 - (i % 3), "#fff3", white, 2.6) +
+          dot(x - 2, y - 3, 2, white)
+        );
+      }),
+    sky:
+      dot(38, 34, 17, "#ffdc89") +
+      p("M13 47L62 22", none, white, 4) +
+      p("M120 15L151 32L136 70L180 56", none, "#fff9", 2) +
+      [
+        [120, 15],
+        [151, 32],
+        [136, 70],
+        [180, 56],
+        [45, 83],
+        [14, 66],
+      ]
+        .map(([x, y], i) => twinkle(x, y, 0.5 + (i % 3) * 0.14))
+        .join(""),
+    stand:
+      repeat(32, (i) =>
+        g(
+          (i - 11) * 20,
+          1,
+          p("M0 -12H20V13Q10 30 0 13Z", i % 2 ? white : pink, "#f47697", 2),
+        ),
+      ) +
+      twinkle(37, 43, 1.1) +
+      twinkle(156, 70, 0.85) +
+      twinkle(49, 81, 0.55) +
+      twinkle(136, 35, 0.48),
+    forest:
+      repeat(13, (i) =>
+        g(
+          i * 51 - 211,
+          35 + (i % 3) * 17,
+          p("M0 -14L-33 30H-18L-45 66H48L17 32H33Z", "#3c5574", none),
+        ),
+      ) +
+      repeat(8, (i) => {
+        const x = [17, 44, 131, 164, 150, 28, 61, 179][i],
+          y = [53, 31, 17, 33, 69, 81, 15, 54][i];
+        return dot(x, y, 11, "#fff38d44") + dot(x, y, 4, "#fff8aa");
+      }),
+    hunt:
+      '<path d="M-8 26Q70 56 22 67T52 89L124 45Q155 23 163 47T231 77" stroke="#be734c" fill="none" stroke-dasharray="6 8" stroke-width="4"/>' +
+      p("M146 21L163 38M163 21L146 38", none, red, 7) +
+      twinkle(48, 25, 0.75),
+    bloom:
+      p("M-242 61H-40Q19 28 77 71T240 41H425V133H-242Z", "#92db8c", none) +
+      flower(31, 63, 0.49) +
+      flower(153, 77, 0.47) +
+      flower(166, 30, 0.29) +
+      twinkle(52, 25, 0.68),
+    basket: repeat(14, (i) =>
+      g(
+        (i * 47) % 180,
+        8 + ((i * 23) % 86),
+        r(-3, -8, 6, 15, [red, white, mint][i % 3], 3, none),
+        1,
+        i * 72,
+      ),
+    ),
+    pairs: repeat(6, (i) =>
+      g(
+        [8, 35, 43, 128, 154, 160][i],
+        [13, 52, 14, 26, 58, 10][i],
+        i % 2 ? star(white) : heart(pink),
+        0.28,
+        i * 8 - 19,
+      ),
+    ),
+  };
   function menu() {
     const a = save();
-    const card = (cmd, art, title, description, color) =>
-      `<button data-act="${cmd}" class="ac-card" style="--tint:${color}">${svg(art)}<span>${title}<small>${description}</small></span><b>›</b></button>`;
+    const card = (
+      cmd,
+      title,
+      description,
+      color,
+      scene,
+      illustration = icons[cmd],
+    ) => {
+      const poster = svg(
+        stageArt[scene] + g(53, 4, illustration, 0.86),
+        "0 0 190 100",
+      );
+      return `<button data-act="${cmd}" class="ac-card" style="--tint:${color}">
+        <span class="ac-poster" aria-hidden="true">${poster}</span>
+        <span>${title}</span><small>${description}</small>
+      </button>`;
+    };
+    const group = (title, link, label) =>
+      `<div class="ac-group"><h3>${title}</h3><button data-act="${link}">${label} ›</button></div>`;
+    const bloom =
+      g(
+        50,
+        56,
+        p("M0 16Q-46 21 -41 -9Q-10 -17 0 16Q4 -13 43 -9Q43 18 0 16Z", mint),
+      ) +
+      g(3, -8, flowerHead(pink), 0.96) +
+      g(44, 53, spring, 0.5);
+    const basket =
+      g(19, 1, fruitArt[7], 0.62) +
+      g(43, 38, fruitArt[1], 0.57) +
+      g(0, 25, fruitArt[3], 0.69);
     return (
+      '<div class="ac-picker">' +
+      group("Wonder Tour", "Tour", "Map") +
+      card("Dive", "Pearl Dive", "Swim for pearls", "#7ae3dc", "cove") +
+      card("Stars", "Star Lines", "Trace the stars", "#8874cd", "sky") +
+      card("Sundae", "Sundae Rush", "Stack scoops", "#ffd9ae", "stand") +
+      card("Echo", "Firefly Echo", "Copy the lights", "#6d63b3", "forest") +
+      group("Puzzle corner", "Club", "Club") +
+      card("Safari", "Treasure Hunt", "Spot hidden items", "#ffe5a3", "hunt") +
       card(
         "arcade:garden:0",
-        g(
-          50,
-          56,
-          p("M0 16Q-46 21 -41 -9Q-10 -17 0 16Q4 -13 43 -9Q43 18 0 16Z", mint),
-        ) +
-          g(3, -8, flowerHead(pink), 0.96) +
-          g(44, 53, spring, 0.5),
         "Bloom Links",
-        "Water the flowers · " + a.gardens + " solved",
-        "#c1f3d5",
+        a.gardens ? a.gardens + " solved" : "Water flowers",
+        "#c7f1bc",
+        "bloom",
+        bloom,
       ) +
       card(
         "arcade:fruit:0",
-        g(19, 1, fruitArt[7], 0.62) +
-          g(43, 38, fruitArt[1], 0.57) +
-          g(0, 25, fruitArt[3], 0.69),
         "Fruit Cascade",
-        "Merge fruit · Best " + a.best,
-        "#ffe4aa",
+        a.best ? "Best " + a.best : "Merge fruit",
+        "#ffcb88",
+        "basket",
+        basket,
       ) +
-      card(
-        "Pairs",
-        icons.Pairs,
-        "Pairs",
-        "Match six pairs · 10–15 ★",
-        "#eadbff",
-      ) +
-      '<button class="ac-hub" data-act="Club">‹ Club</button>'
+      card("Pairs", "Pairs", "Match the cards", "#e7d5ff", "pairs") +
+      "</div>"
     );
   }
   function render() {

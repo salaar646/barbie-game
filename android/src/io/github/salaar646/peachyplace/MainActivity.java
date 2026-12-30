@@ -137,7 +137,7 @@ public final class MainActivity extends Activity {
 
     private void goBack() {
         game.evaluateJavascript(
-                "(()=>{const d=document.querySelector('dialog[open]');if(!d)return false;d.close();return true})()",
+                "(()=>{const d=document.querySelector('dialog[open]');if(d){d.close();return true}const exit=document.querySelector('[data-act=\"safari:leave\"]');if(!exit)return false;exit.click();return true})()",
                 handled -> { if (!"true".equals(handled)) moveTaskToBack(true); });
     }
 

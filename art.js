@@ -183,7 +183,16 @@ const cat = (c = "#ffbf72") =>
   e(-4, 14, 4, 2, ink) +
   e(-22, 69, 15, 9, white) +
   e(10, 69, 15, 9, white);
-const avatar = (skin, hair, shirt, skirt, style, hat, motif = heart(white)) => {
+const avatar = (
+  skin,
+  hair,
+  shirt,
+  skirt,
+  style,
+  hat,
+  motif = heart(white),
+  pose = 0,
+) => {
   const leg =
     r(-36, 94, 30, 81, skin, 14) +
     r(-37, 144, 32, 32, white, 7) +
@@ -192,12 +201,20 @@ const avatar = (skin, hair, shirt, skirt, style, hat, motif = heart(white)) => {
   const arm =
     p("M-44 40Q-83 91 -60 93Q-48 96 -27 64Z", skin) +
     p("M-26 25Q-55 16 -67 58L-42 73L-22 52Z", shirt);
+  const up =
+    p("M-53 40Q-82 29 -101 -6C-120 -20 -133 9 -113 27Q-99 56 -56 71Z", skin) +
+    p("M-28 23Q-51 21 -67 31L-83 62Q-60 78 -32 68Z", shirt);
+  const eye =
+    e(-34, -30, 10, 15, ink) + dot(-37, -36, 4, white) + p("M-48 -41L-42 -37");
+  const smileEye = p("M-46 -26Q-35 -44 -23 -26", none, ink, 6);
+  const mirror = (a) => '<g transform="scale(-1 1)">' + a + "</g>";
   const side = (a) => a + '<g transform="scale(-1 1)">' + a + "</g>";
   return (
     (style === 1
       ? side(e(-83, -85, 41, 42, hair))
       : r(-91, -97, 182, style === 2 ? 152 : 217, hair, 72)) +
-    side(leg + arm) +
+    side(leg) +
+    (pose === 1 ? up + mirror(arm) : pose === 2 ? side(up) : side(arm)) +
     p("M-27 21Q0 13 27 21L42 85H-42Z", shirt) +
     p(
       "M-40 74L-64 115Q-51 128 -34 121Q-15 132 0 123Q15 132 34 121Q51 128 64 115L40 74Z",
@@ -207,13 +224,20 @@ const avatar = (skin, hair, shirt, skirt, style, hat, motif = heart(white)) => {
     g(-20, 32, motif, 0.4) +
     side(e(-79, -22, 16, 19, skin) + e(-83, -4, 6, 7, gold)) +
     e(0, -48, 84, 81, skin) +
-    side(
-      e(-34, -30, 10, 15, ink) +
-        dot(-37, -36, 4, white) +
-        e(-53, -9, 14, 8, "#fc8887", none) +
-        p("M-48 -56Q-41 -62 -29 -59M-48 -41L-42 -37"),
-    ) +
-    p("M-10 -9Q0 2 10 -9") +
+    side(e(-53, -9, 14, 8, "#fc8887", none) + p("M-48 -56Q-41 -62 -29 -59")) +
+    (pose === 1
+      ? smileEye + mirror(eye)
+      : pose === 2
+        ? side(smileEye)
+        : pose === 3
+          ? side(g(-50, -46, heart(red), 0.34))
+          : side(eye)) +
+    (pose === 2
+      ? p("M-14 -11H14Q11 1 0 2Q-11 1 -14 -11Z", red)
+      : p("M-10 -9Q0 2 10 -9")) +
+    (pose === 3
+      ? g(-140, -76, heart(), 0.38, -18) + g(99, -103, heart(pink), 0.44, 21)
+      : "") +
     p(
       style === 2
         ? "M-85 -23Q-118 -144 0 -142Q108 -141 85 -24L64 -74L38 -72L32 -91L25 -72H-56L-59 -85L-66 -70Z"
@@ -232,7 +256,7 @@ const avatar = (skin, hair, shirt, skirt, style, hat, motif = heart(white)) => {
 };
 
 const shadow = (x, y, w) => e(x, y, w, w * 0.15, "#99375c30", none);
-function windowArt() {
+function windowArt(palette) {
   let sky =
     r(481, 64, 478, 435, blue, 142) +
     dot(806, 170, 62, "#fff093") +
@@ -284,7 +308,7 @@ function windowArt() {
     );
   return (
     r(460, 42, 520, 447, white, 160) +
-    sky +
+    (palette.landscape || sky) +
     p("M719 62V474M477 273H964", none, white, 15) +
     repeat(
       2,
@@ -296,12 +320,12 @@ function windowArt() {
         ' 1)">' +
         p(
           "M405 65Q375 179 423 318L387 502Q452 528 508 501L464 319Q564 233 584 65Z",
-          "#ff98ae",
+          palette.fabric,
         ) +
         p(
           "M462 88Q446 224 453 275M525 96Q510 207 473 274M447 362L434 480M458 378L470 472",
           none,
-          "#e76d93",
+          palette.fold,
           6,
         ) +
         r(410, 306, 65, 23, gold, 10) +
@@ -315,6 +339,8 @@ function windowArt() {
     r(463, 461, 518, 31, white, 10)
   );
 }
+const prop = (activity, art) =>
+  '<g data-prop="' + activity + '">' + art + "</g>";
 const pillow = (x, y, c, a) =>
   g(
     x,
@@ -337,9 +363,9 @@ const sofa = (c) =>
   r(65, 533, 464, 93, c, 26) +
   r(77, 494, 437, 82, c, 35) +
   p("M295 507V565") +
-  pillow(161, 471, pink, -14) +
-  pillow(415, 466, "#ffcc65", 14) +
-  g(214, 418, star(), 1.13, -8) +
+  prop("Decor", pillow(161, 471, pink, -14)) +
+  prop("Decor", pillow(415, 466, "#ffcc65", 14)) +
+  prop("Arcade", g(214, 418, star(), 1.13, -8)) +
   repeat(
     2,
     (i) =>
@@ -371,10 +397,10 @@ const shelf =
   r(1124, 165, 264, 441, wood, 24) +
   r(1140, 185, 232, 399, "#db896a", 13) +
   repeat(3, (i) => r(1139, 305 + i * 129, 233, 15, wood, 4)) +
-  books(1151, 304) +
+  prop("Stories", books(1151, 304)) +
   plant(1321, 270, 0.7, white) +
-  books(1233, 433) +
-  g(1194, 398, cat(white), 0.43) +
+  prop("Stories", books(1233, 433)) +
+  prop("Stories", g(1194, 398, cat(white), 0.43)) +
   r(1152, 486, 208, 76, pink, 14) +
   r(1223, 505, 65, 16, white, 8) +
   plant(1317, 124, 0.83, mint) +
@@ -389,7 +415,7 @@ const table = (x, y) =>
       e(0, 15, 166, 52, wood) +
       e(0, 0, 166, 52, "#ffe0ac") +
       e(38, 2, 55, 16, white) +
-      g(-2, -65, icons.Cook, 0.77) +
+      prop("Cook", g(-2, -65, icons.Cook, 0.77)) +
       plant(-81, -32, 0.59, mint),
   );
 const frame = (x, y, c, a) =>
@@ -409,22 +435,33 @@ function roomArt(s) {
   return (
     '<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9685ef"/><stop offset=".54" stop-color="#ffb7bc"/></linearGradient></defs>' +
     (roof
-      ? r(0, 0, 1440, 900, "url(#sky)", 0, none) +
-        repeat(64, (i) => dot((i * 137) % 1440, (i * i * 31) % 374, 3, white)) +
-        dot(978, 179, 87, "#ffeb91") +
-        repeat(20, (i) =>
-          r(i * 75, 364 + Math.cos(i * 5) * 71, 83, 240, "#8876b8", 6, none),
-        ) +
+      ? (s.palette.roof ||
+          r(0, 0, 1440, 900, "url(#sky)", 0, none) +
+            repeat(64, (i) =>
+              dot((i * 137) % 1440, (i * i * 31) % 374, 3, white),
+            ) +
+            dot(978, 179, 87, "#ffeb91") +
+            repeat(20, (i) =>
+              r(
+                i * 75,
+                364 + Math.cos(i * 5) * 71,
+                83,
+                240,
+                "#8876b8",
+                6,
+                none,
+              ),
+            )) +
         repeat(32, (i) => r(i * 47, 408, 14, 172, white, 4)) +
         r(0, 402, 1440, 20, white)
       : r(0, 0, 1440, 588, s.wall, 0, none) +
         repeat(36, (i) => r(i * 42, 0, 19, 568, "#fff3", 0, none)) +
         r(0, 0, 1440, 22, white) +
         r(0, 546, 1440, 41, white) +
-        windowArt() +
-        frame(234, 251, lilac, -6) +
-        frame(1064, 238, gold, 6)) +
-    r(-5, 583, 1450, 325, "#ffcd97") +
+        windowArt(s.palette) +
+        prop("Atelier", frame(234, 251, lilac, -6)) +
+        prop("Postcard", frame(1064, 238, gold, 6))) +
+    r(-5, 583, 1450, 325, s.palette.floor) +
     repeat(6, (i) =>
       p(
         "M0 " +
@@ -432,7 +469,7 @@ function roomArt(s) {
           "h1440m-1440 0" +
           repeat(5, (j) => "m" + (j ? 350 : 90 + (i % 2) * 157) + " 0v64v-64"),
         none,
-        "#e79d73",
+        s.palette.seam,
         3,
       ),
     ) +
@@ -450,15 +487,15 @@ function roomArt(s) {
         sofa(c) +
         table(1229, 605)
       : cook
-        ? r(42, 181, 275, 443, mint, 35) +
+        ? r(42, 181, 275, 443, s.palette.fridge, 35) +
           p("M43 352H315M274 280V326M274 381V449", none, ink, 9) +
-          g(82, 230, heart(), 0.76) +
+          prop("Cook", g(82, 230, heart(), 0.76)) +
           r(321, 427, 245, 189, wood, 12) +
           r(346, 472, 189, 124, ink, 17) +
           r(360, 485, 161, 97, "#856286", 15) +
           r(308, 414, 275, 28, white, 10) +
           repeat(4, (i) => e(365 + i * 52, 455, 9, 9, gold)) +
-          g(397, 303, icons.Cook, 1.21) +
+          prop("Cook", g(397, 303, icons.Cook, 1.21)) +
           shelf +
           table(1147, 590)
         : shelf +
