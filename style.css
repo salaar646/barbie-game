@@ -1,0 +1,392 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+:root {
+  --ink: #63374a;
+  --paper: #fffaf1;
+  --rose: #fa658f;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font:
+    900 18px/1.2 "Trebuchet MS",
+    sans-serif;
+  overflow: hidden;
+  background: #ffdac9;
+  user-select: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 -5px #ffdfce,
+    0 4px 0 var(--ink);
+  transition: transform 0.15s;
+  padding: 8px;
+}
+button:hover {
+  transform: translateY(-4px) rotate(-2deg);
+}
+button:active {
+  transform: translateY(3px);
+}
+svg {
+  display: block;
+  width: 100%;
+}
+#world {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  scrollbar-width: none;
+}
+#stage {
+  position: relative;
+  width: max(100vw, 160dvh);
+  height: max(100dvh, 62.5vw);
+  overflow: hidden;
+}
+#stage > svg {
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+header,
+nav,
+#wish {
+  position: fixed;
+  z-index: 1;
+}
+header {
+  top: 20px;
+  left: 2%;
+  right: 2%;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  pointer-events: none;
+}
+#brand {
+  display: flex;
+  align-items: center;
+  font:
+    bold italic clamp(24px, 3vw, 52px) / 1.1 "Trebuchet MS",
+    sans-serif;
+  letter-spacing: -2px;
+  color: #f85582;
+  -webkit-text-stroke: 9px white;
+  paint-order: stroke;
+  filter: drop-shadow(0 4px 0 var(--ink)) drop-shadow(0 0 1px var(--ink));
+}
+#brand svg {
+  width: 1.45em;
+  margin-right: 4px;
+  transform: rotate(-13deg);
+}
+#tools {
+  margin-left: auto;
+  display: flex;
+  gap: 13px;
+}
+#tools button,
+#heading button {
+  width: 58px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: auto;
+}
+#wallet {
+  display: flex;
+  align-items: center;
+  background: var(--paper);
+  border: 3px solid;
+  border-radius: 40px;
+  box-shadow: 0 3px var(--ink);
+  padding: 2px 18px 2px 3px;
+  font-size: 23px;
+  gap: 7px;
+}
+#wallet svg {
+  width: 38px;
+}
+#wish {
+  left: 2.3%;
+  top: 118px;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 16px;
+  text-align: left;
+  padding: 8px 17px 12px 8px;
+}
+#wish svg {
+  width: 44px;
+}
+small {
+  font-size: 14px;
+  color: #a34c68;
+  display: block;
+  margin-top: 3px;
+}
+nav {
+  left: 50%;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  gap: clamp(8px, 1vw, 20px);
+}
+nav button {
+  width: clamp(62px, 8vw, 102px);
+  font-size: clamp(12px, 1.45vw, 18px);
+  padding: 4px 4px 10px;
+  border-radius: 29%;
+  background: linear-gradient(#fff 55%, #fff1dc);
+}
+nav svg {
+  width: 72%;
+  margin: auto;
+}
+dialog {
+  color: inherit;
+  width: min(448px, 94vw);
+  background: #fff5e9;
+  border: 4px solid;
+  border-radius: 34px;
+  box-shadow: 0 7px var(--ink);
+  padding: 18px;
+  max-height: 85dvh;
+  margin: auto 3% auto auto;
+}
+dialog::backdrop {
+  background: #51273d33;
+}
+#heading {
+  display: flex;
+  align-items: center;
+  font-size: 28px;
+  margin-bottom: 14px;
+  gap: 12px;
+}
+#heading > svg {
+  width: 48px;
+}
+#heading button {
+  margin-left: auto;
+  width: 42px;
+  padding: 4px;
+}
+section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 6px 2px 12px;
+}
+section button {
+  font-size: 16px;
+  padding: 10px 3px 13px;
+}
+section svg {
+  height: 70px;
+}
+.wide,
+section p,
+h3 {
+  grid-column: 1/-1;
+  text-align: center;
+  margin: 5px 0;
+}
+section p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+h3 {
+  font-size: 19px;
+}
+.active {
+  background: #ff99b4;
+  box-shadow:
+    inset 0 -5px #ec6285,
+    0 4px var(--ink);
+}
+.swatch {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid;
+  margin: auto;
+}
+#toast {
+  position: fixed;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: var(--ink);
+  color: white;
+  padding: 12px 22px;
+  border-radius: 30px;
+  text-align: center;
+  z-index: 5;
+}
+#toast:empty {
+  display: none;
+}
+[data-drag] {
+  cursor: grab;
+  touch-action: none;
+}
+[data-drag]:active {
+  cursor: grabbing;
+}
+[data-act="Pet"],
+[data-act="Talk"] {
+  cursor: pointer;
+}
+.bob {
+  animation: bob 3s ease-in-out infinite;
+  transform-origin: center bottom;
+  transform-box: fill-box;
+}
+@keyframes bob {
+  50% {
+    transform: scaleY(0.983);
+  }
+}
+@media (max-width: 680px) {
+  header {
+    gap: 10px;
+    top: 12px;
+  }
+  #brand {
+    font-size: 21px;
+    letter-spacing: -1px;
+    -webkit-text-stroke-width: 6px;
+  }
+  #tools {
+    gap: 6px;
+  }
+  #tools button {
+    width: 39px;
+    padding: 4px;
+  }
+  #wallet {
+    font-size: 16px;
+    padding-right: 8px;
+    gap: 2px;
+  }
+  #wallet svg {
+    width: 26px;
+  }
+  #wish {
+    top: 72px;
+    font-size: 13px;
+    padding: 4px 9px 8px 4px;
+  }
+  #wish svg {
+    width: 32px;
+  }
+  nav button {
+    width: 17vw;
+  }
+  dialog {
+    margin: auto auto 2vh;
+    max-height: 58dvh;
+  }
+}
+@media (max-height: 560px) {
+  nav button {
+    width: 60px;
+    font-size: 12px;
+  }
+  nav {
+    bottom: 10px;
+  }
+  header {
+    top: 6px;
+  }
+  #tools button {
+    width: 41px;
+    padding: 5px;
+  }
+  #wish {
+    top: 65px;
+    font-size: 13px;
+  }
+  #wish svg {
+    width: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bob {
+    animation: none;
+  }
+}
+.Pairs {
+  grid-template-columns: repeat(4, 1fr);
+}
+.Pairs button {
+  height: 78px;
+  padding: 3px;
+}
+.Pairs svg {
+  height: 54px;
+}
+.back {
+  font-size: 34px;
+  color: #e96794;
+}
+#model {
+  display: none;
+}
+@media (max-width: 970px) {
+  #model {
+    display: block;
+    position: sticky;
+    top: -18px;
+    grid-column: 1/-1;
+    background: #ffebd7;
+    border-radius: 18px;
+    z-index: 2;
+  }
+  #model svg {
+    height: 116px;
+  }
+}
+@media (max-width: 430px) {
+  #brand svg {
+    display: none;
+  }
+  #brand {
+    font-size: 19px;
+  }
+  #tools button {
+    width: 35px;
+  }
+  header {
+    gap: 6px;
+  }
+  .Pairs button {
+    height: 59px;
+  }
+  .Pairs svg {
+    height: 42px;
+  }
+}
+@media (max-width: 355px) {
+  #brand {
+    font-size: 16px;
+  }
+  #tools {
+    gap: 3px;
+  }
+  #wallet {
+    font-size: 13px;
+  }
+}
