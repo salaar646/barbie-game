@@ -39,11 +39,12 @@ With Playwright and Chromium available, leave the local server running and run t
 ```sh
 node smoke.cjs
 node club-smoke.cjs
+node controls-smoke.cjs
 node pier-smoke.cjs
 node android/check-assets.cjs downloads/Peachy-Place.apk
 ```
 
-Set `GAME_URL` to use a different development server and `CHROMIUM` to override the Chromium executable. Each test starts a fresh profile. The APK test opens the bundled assets in offline Chromium with a simulated native photo handoff. Installation and native behavior require separate device checks.
+Set `GAME_URL` to use a different development server and `CHROMIUM` to override the Chromium executable. Each test starts a fresh profile. To test Club with the Playwright WebKit browser installed, run `ENGINE=webkit node club-smoke.cjs`. The controls test uses Chromium touch gestures, screen rotation, mouse input and keyboard focus. The APK test opens the bundled assets in offline Chromium with a simulated native photo handoff. Installation and native behavior require separate device checks.
 
 ## Before wider distribution
 
