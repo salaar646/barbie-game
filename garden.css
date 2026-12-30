@@ -1,0 +1,90 @@
+#stage [data-act^="garden:"],
+#stage [data-act="Garden"] {
+  cursor: pointer;
+}
+.Garden {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 8px;
+}
+.Garden button {
+  padding: 8px 3px 12px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.Garden button small,
+.Garden .g-sample small {
+  font-size: 12px;
+  color: #78314a;
+}
+.Garden p {
+  font-size: 14px;
+  line-height: 1.34;
+}
+.Garden .g-order,
+.Garden .g-pages,
+.Garden .g-tray {
+  display: flex;
+  grid-column: 1/-1;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.Garden .g-order {
+  background: #ffdfd1;
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 16px;
+}
+.Garden .g-order svg {
+  width: 65px;
+  height: 65px;
+  flex: none;
+}
+.Garden .g-order small {
+  font-size: 13px;
+}
+.Garden .g-tray > * {
+  width: 30%;
+  border-radius: 20px;
+}
+.Garden .g-tray > span {
+  padding: 18px 0;
+  border: 2px dashed #af6877;
+  text-align: center;
+  font-size: 24px;
+}
+.Garden .g-sample {
+  text-align: center;
+  font-size: 14px;
+}
+.Garden button svg {
+  height: 48px;
+}
+.Garden button[data-act^="garden:bed"] svg {
+  height: 84px;
+}
+.Garden .g-tray svg,
+.Garden .g-sample svg {
+  height: 36px;
+}
+.Garden .g-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+@media (max-width: 365px) {
+  .Garden button {
+    font-size: 13px;
+  }
+  .Garden button small {
+    font-size: 11px;
+  }
+  .Garden .g-order svg {
+    width: 49px;
+    height: 49px;
+  }
+  .Garden .g-order {
+    font-size: 14px;
+  }
+}

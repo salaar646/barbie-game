@@ -1,0 +1,70 @@
+.Shop,
+.Arrange {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 8px;
+}
+.Shop button,
+.Arrange button {
+  padding: 8px 3px 12px;
+  font-size: 15px;
+}
+.Shop button svg,
+.Arrange button svg {
+  height: 55px;
+  margin-bottom: 3px;
+}
+.Shop button small,
+.Arrange button small {
+  font-size: 13px;
+  color: #713147;
+}
+.Shop .shop-offer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 7px 5px 11px;
+  background: #ffdfd1;
+  border-radius: 18px;
+  font-size: 15px;
+}
+.Shop .shop-offer svg {
+  width: 62px;
+  height: 56px;
+}
+.Shop .shop-offer button {
+  padding: 10px 8px 14px;
+}
+.Arrange .layout {
+  width: 100%;
+  cursor: crosshair;
+  box-shadow: 0 0 0 3px var(--ink);
+  aspect-ratio: 1440/900;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.Arrange .layout svg {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.Arrange p,
+.Shop p {
+  font-size: 15px;
+  line-height: 1.3;
+}
+@media (max-width: 390px) {
+  .Shop button,
+  .Arrange button,
+  .Shop .shop-offer {
+    font-size: 13px;
+  }
+  .Shop button small,
+  .Arrange button small,
+  .Shop .shop-offer small {
+    font-size: 12px;
+  }
+  .Shop .shop-offer svg {
+    width: 40px;
+  }
+}
