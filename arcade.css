@@ -326,3 +326,40 @@ section.Arcade {
     }
   }
 }
+
+/* Keep all twelve cards visible together when the phone turns sideways. */
+@media (min-width: 480px) and (max-height: 550px) {
+  dialog[data-view="Pairs"] {
+    width: min(94vw, 650px);
+    max-height: 96dvh;
+    padding: 8px 14px;
+    margin: auto;
+  }
+  dialog[data-view="Pairs"] #heading {
+    margin-bottom: 0;
+    padding: 2px 0;
+  }
+  section.Pairs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    padding: 4px;
+  }
+  section.Pairs button {
+    height: clamp(46px, calc(48dvh - 80px), 78px);
+    touch-action: manipulation;
+  }
+  section.Pairs button svg {
+    height: 100%;
+  }
+  section.Pairs p,
+  section.Pairs h3 {
+    line-height: 1.15;
+    margin: 0;
+  }
+  section.Pairs p {
+    font-size: 14px;
+  }
+  section.Pairs h3 {
+    font-size: 16px;
+  }
+}

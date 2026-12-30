@@ -18,6 +18,7 @@ body {
   user-select: none;
 }
 button {
+  touch-action: manipulation;
   font: inherit;
   color: inherit;
   cursor: pointer;
@@ -30,8 +31,10 @@ button {
   transition: transform 0.15s;
   padding: 8px;
 }
-button:hover {
-  transform: translateY(-4px) rotate(-2deg);
+@media (hover: hover) and (pointer: fine) {
+  button:hover {
+    transform: translateY(-4px) rotate(-2deg);
+  }
 }
 button:active {
   transform: translateY(3px);
@@ -239,6 +242,8 @@ h3 {
   display: none;
 }
 [data-drag] {
+  /* Chromium ignores touch-action on an inline SVG group. */
+  display: block;
   cursor: grab;
   touch-action: none;
 }
@@ -304,6 +309,10 @@ h3 {
   nav button {
     width: 60px;
     font-size: 12px;
+    padding: 2px 4px 6px;
+  }
+  nav svg {
+    width: min(9dvh, 34px);
   }
   nav {
     bottom: 10px;
@@ -344,19 +353,24 @@ h3 {
 }
 #model {
   display: none;
+  position: sticky;
+  top: -18px;
+  grid-column: 1/-1;
+  background: #ffebd7;
+  border-radius: 18px;
+  z-index: 2;
 }
-@media (max-width: 970px) {
+#model svg {
+  height: 116px;
+}
+@media (min-height: 561px) {
+  #model.preview {
+    display: block;
+  }
+}
+@media (max-width: 1180px) {
   #model {
     display: block;
-    position: sticky;
-    top: -18px;
-    grid-column: 1/-1;
-    background: #ffebd7;
-    border-radius: 18px;
-    z-index: 2;
-  }
-  #model svg {
-    height: 116px;
   }
 }
 @media (max-width: 430px) {
@@ -389,4 +403,12 @@ h3 {
   #wallet {
     font-size: 13px;
   }
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

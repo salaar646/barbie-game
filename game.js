@@ -185,14 +185,30 @@ function paint() {
   );
 }
 function center() {
-  world.scrollLeft =
-    (s.x * $("#stage").clientWidth) / 1440 - world.clientWidth / 2;
-  world.scrollTop = (world.scrollHeight - world.clientHeight) * 0.61;
+  const stage = $("#stage");
+  world.scrollLeft = (s.x * stage.clientWidth) / 1440 - world.clientWidth / 2;
+  // Keep the character above the controls on wide, short screens.
+  const feet = ((s.y + 16) * stage.clientHeight) / 900;
+  world.scrollTop = Math.max(
+    (world.scrollHeight - world.clientHeight) * 0.61,
+    feet - $("nav").getBoundingClientRect().top + 6,
+  );
 }
 world.innerHTML = '<div id="stage"></div>';
 paint();
 center();
-window.addEventListener("resize", center);
+function syncPreview() {
+  if (!modal.open || view !== "Style") return;
+  const actor = $("[data-drag]").getBoundingClientRect();
+  $("#model").classList.toggle(
+    "preview",
+    actor.right > modal.getBoundingClientRect().left || actor.left < 0,
+  );
+}
+window.addEventListener("resize", () => {
+  center();
+  syncPreview();
+});
 // Refresh the trail when the app returns from the background.
 document.addEventListener("visibilitychange", () => {
   if (document.hidden || s.club.day.id === club.days().day) return;
@@ -227,7 +243,13 @@ function choices(k, title, values, labels, draw) {
           (draw
             ? draw(i)
             : '<span class="swatch" style="background:' + v + '"></span>') +
-            (labels ? labels[i] : "") +
+            (labels
+              ? labels[i]
+              : '<span class="visually-hidden">' +
+                title +
+                " " +
+                (i + 1) +
+                "</span>") +
             (locked ? "<small>10 ★</small>" : ""),
           s[k] === i || s[k] === v,
         );
@@ -237,6 +259,10 @@ function choices(k, title, values, labels, draw) {
 }
 function show(n) {
   const changed = n !== view;
+  const previous =
+    !changed && modal.open && document.activeElement.matches(":focus-visible")
+      ? document.activeElement.dataset.act
+      : null;
   view = n;
   $("#heading").innerHTML = icon(n) + n + round("Close");
   let html = "";
@@ -382,6 +408,11 @@ function show(n) {
     modal.showModal();
     modal.scrollTop = 0;
   }
+  syncPreview();
+  if (previous)
+    modal
+      .querySelector('button[data-act="' + previous + '"]')
+      ?.focus({ preventScroll: true });
 }
 function photo() {
   const img = new Image();
@@ -556,12 +587,24 @@ document.addEventListener("click", (ev) => {
   }
 });
 world.onpointerdown = (ev) => {
-  if (!ev.target.closest("[data-drag]")) return;
+  if (
+    drag ||
+    ev.button !== 0 ||
+    !ev.isPrimary ||
+    !ev.target.closest("[data-drag]")
+  )
+    return;
   world.setPointerCapture(ev.pointerId);
-  drag = { x: ev.clientX, y: ev.clientY, startX: s.x, startY: s.y };
+  drag = {
+    id: ev.pointerId,
+    x: ev.clientX,
+    y: ev.clientY,
+    startX: s.x,
+    startY: s.y,
+  };
 };
 world.onpointermove = (ev) => {
-  if (!drag) return;
+  if (drag?.id !== ev.pointerId) return;
   const stage = $("#stage");
   s.x = Math.max(
     115,
@@ -582,9 +625,20 @@ world.onpointermove = (ev) => {
     "translate(" + s.x + " " + s.y + ")",
   );
 };
-world.onpointerup = world.onpointercancel = () => {
-  if (!drag) return;
+world.onpointercancel = world.onlostpointercapture = (ev) => {
+  if (drag?.id !== ev.pointerId) return;
+  s.x = drag.startX;
+  s.y = drag.startY;
+  drag = null;
+  paint();
+};
+world.onpointerup = (ev) => {
+  if (drag?.id !== ev.pointerId) return;
   const moved = Math.hypot(s.x - drag.startX, s.y - drag.startY) > 10;
+  if (!moved) {
+    s.x = drag.startX;
+    s.y = drag.startY;
+  }
   drag = null;
   complete(moved ? "Move" : "");
   if (!moved) show("Style");

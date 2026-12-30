@@ -1,11 +1,14 @@
 // Run against a running Peachy Place server. This context never uses a player's save.
-const { chromium } = require("playwright");
+const { chromium, webkit } = require("playwright");
 const assert = require("node:assert/strict");
 
 (async () => {
-  const browser = await chromium.launch({
-    executablePath: process.env.CHROMIUM || "/usr/bin/chromium",
-  });
+  const browser =
+    process.env.ENGINE === "webkit"
+      ? await webkit.launch()
+      : await chromium.launch({
+          executablePath: process.env.CHROMIUM || "/usr/bin/chromium",
+        });
   try {
     const page = await browser.newPage({
       viewport: { width: 390, height: 844 },
