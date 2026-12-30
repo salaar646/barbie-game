@@ -30,6 +30,18 @@ jobs:
         run: node pier-smoke.cjs
       - name: Touch gestures, landscape layout and keyboard
         run: node controls-smoke.cjs
+      - name: Tour map, themes, outfits and exported postcards
+        run: node tour-smoke.cjs
+      - name: Nine treasure hunts and friend links
+        run: node hunt-smoke.cjs
+      - name: Pearl Dive and Star Lines
+        run: node tides-smoke.cjs
+      - name: Sundae Rush and Firefly Echo
+        run: node carnival-smoke.cjs
+      - name: Pixel Atelier touch, mouse and export
+        run: node atelier-smoke.cjs
+      - name: Wonder Tour pet stories
+        run: node stories-smoke.cjs
   safari:
     name: Mobile WebKit touch tests
     runs-on: ubuntu-24.04
@@ -45,3 +57,7 @@ jobs:
       - run: npm install --ignore-scripts --no-save --no-audit playwright@1.56.1
       - name: Touch gameplay and saving
         run: node club-smoke.cjs
+      - name: Touch map, rewards and postcards
+        run: node tour-smoke.cjs
+      - name: Touch Treasure Hunt challenge
+        run: node hunt-smoke.cjs

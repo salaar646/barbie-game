@@ -2,7 +2,17 @@ const $ = (q) => document.querySelector(q),
   world = $("#world"),
   modal = $("dialog"),
   panel = $("section");
-const rooms = ["Lounge", "Kitchen", "Rooftop", "Garden", "Pier"],
+const rooms = [
+    "Lounge",
+    "Kitchen",
+    "Rooftop",
+    "Garden",
+    "Pier",
+    "Coral Cove",
+    "Star Station",
+    "Candy Fair",
+    "Lantern Wood",
+  ],
   names = ["Lumi", "Rio", "Nori"];
 const skins = ["#ffcca8", "#bb7150", "#804337"],
   hairs = ["#653747", "#ed9757", "#7951a2"],
@@ -42,6 +52,13 @@ Object.assign(icons, {
   Album: star(),
   Club: club.ticket,
   Stories: stories.icon,
+  ...tides.icons,
+  ...carnival.icons,
+  ...tour.icons,
+  Atelier: atelier.icon,
+  Themes: themes.icon,
+  Safari: huntGame.icon,
+  Challenge: huntGame.icon,
 });
 const key = "peachy-place-v1";
 let s = {
@@ -96,7 +113,7 @@ const round = (n) =>
   icon(n) +
   "</button>";
 $("#brand").innerHTML = icon("Peach") + "Peachy Place";
-$("nav").innerHTML = ["Home", "Style", "Decor", "Cook", "Pals"]
+$("nav").innerHTML = ["Home", "Style", "Tour", "Decor", "Cook", "Pals"]
   .map((n) => button(n, icon(n) + n))
   .join("");
 function notify(msg) {
@@ -120,9 +137,13 @@ function beep(freq = 620) {
 }
 const look = () => studio.draw();
 function backdrop(room) {
-  if (room === 3) return garden.scene();
-  if (room === 4) return pier.scene();
-  return roomArt({ ...s, room });
+  let art;
+  if (room === 3) art = garden.scene();
+  else if (room === 4) art = pier.scene();
+  else if (room === 5 || room === 6) art = tides.scene(room);
+  else if (room === 7 || room === 8) art = carnival.scene(room);
+  else art = roomArt(themes.theme({ ...s, room }));
+  return art + atelier.frame(room);
 }
 function scene() {
   let pal =
@@ -136,6 +157,7 @@ function scene() {
   return (
     backdrop(s.room) +
     shop.art() +
+    themes.over() +
     pal +
     '<g data-act="Pet">' +
     shadow(1113, 744, 81) +
@@ -148,11 +170,16 @@ function scene() {
     shadow(0, 0, 105) +
     '<g class="bob">' +
     g(0, -187, look()) +
-    "</g></g>"
+    "</g></g>" +
+    huntGame.hunt()
   );
 }
 function paint() {
   $("#club").innerHTML = club.trigger();
+  $("#themes").innerHTML = icon("Themes") + "Themes";
+  $("#hunt").innerHTML = huntGame.hud();
+  document.body.classList.toggle("hunting", huntGame.isHunting());
+  themes.apply();
   try {
     localStorage.setItem(key, JSON.stringify(s));
   } catch {
@@ -163,13 +190,21 @@ function paint() {
     (s.stars >= 100000 ? Math.floor(s.stars / 1000) + "k" : s.stars);
   $("#tools").innerHTML =
     round("Arcade") + round(s.sound ? "Sound" : "Quiet") + round("Camera");
-  $("#location").innerHTML =
-    s.room >= 3
-      ? button(
-          rooms[s.room],
-          icon(rooms[s.room]) + (s.room === 3 ? "Grow" : "Fish"),
-        )
-      : "";
+  const activity = [
+    ["Atelier", "Draw"],
+    ["Cook", "Bake"],
+    ["Safari", "Seek"],
+    ["Garden", "Grow"],
+    ["Pier", "Fish"],
+    ["Dive", "Dive"],
+    ["Stars", "Stars"],
+    ["Sundae", "Serve"],
+    ["Echo", "Echo"],
+  ][s.room];
+  $("#location").innerHTML = button(
+    activity[0],
+    icon(activity[0]) + activity[1],
+  );
   $("#wish").innerHTML =
     icon("Wishes") +
     "<span>Wishes " +
@@ -191,7 +226,7 @@ function center() {
   const feet = ((s.y + 16) * stage.clientHeight) / 900;
   world.scrollTop = Math.max(
     (world.scrollHeight - world.clientHeight) * 0.61,
-    feet - $("nav").getBoundingClientRect().top + 6,
+    huntGame.isHunting() ? 0 : feet - $("nav").getBoundingClientRect().top + 6,
   );
 }
 world.innerHTML = '<div id="stage"></div>';
@@ -213,7 +248,8 @@ window.addEventListener("resize", () => {
 document.addEventListener("visibilitychange", () => {
   if (document.hidden || s.club.day.id === club.days().day) return;
   paint();
-  if (modal.open && ["Club", "Album", "Shop"].includes(view)) show(view);
+  if (modal.open && ["Club", "Album", "Shop", "Tour"].includes(view))
+    show(view);
 });
 function complete(a) {
   if (a === "Cook" || a === "Decor") earn(a);
@@ -264,9 +300,30 @@ function show(n) {
       ? document.activeElement.dataset.act
       : null;
   view = n;
-  $("#heading").innerHTML = icon(n) + n + round("Close");
+  $("#heading").innerHTML =
+    icon(n) +
+    ({
+      Tour: "Wonder Tour",
+      Passport: "My passport",
+      Postcard: "Postcards",
+      Safari: "Treasure Hunt",
+      Dive: "Pearl Dive",
+      Stars: "Star Lines",
+      Sundae: "Sundae Rush",
+      Echo: "Firefly Echo",
+      Atelier: "Pixel Atelier",
+    }[n] || n) +
+    round("Close");
   let html = "";
   if (n === "Club") html = club.render();
+  if (n === "Atelier") html = atelier.render();
+  if (n === "Dive" || n === "Stars") html = tides.render(n);
+  if (n === "Sundae" || n === "Echo") html = carnival.render(n);
+  if (n === "Tour" || n === "Passport" || n === "Postcard")
+    html = tour.render(n);
+  if (n === "Themes") html = themes.render();
+  if (n === "Safari") html = huntGame.render();
+  if (n === "Challenge") html = huntGame.share();
   if (n === "Stories") html = stories.render();
   if (n === "Album") html = club.album();
   if (n === "Garden") html = garden.render();
@@ -290,8 +347,8 @@ function show(n) {
           ),
         )
         .join("") +
-      button("Club", icon("Club") + "Club") +
-      "<p>Drag your character to move. Tap your pet to say hello. On small screens, swipe the room to explore.</p>";
+      button("Tour", "Open Wonder Tour", false, true) +
+      "<p>Drag your character to move. Swipe to explore. Try tapping a book, cupcake or framed picture at home.</p>";
 
   if (n === "Wishes")
     html =
@@ -309,8 +366,11 @@ function show(n) {
   if (n === "Style")
     html =
       '<div id="model">' +
-      svg(look(), "-120 -174 240 367") +
+      svg(look(), tour.behind() ? "-165 -195 330 395" : "-120 -174 240 367") +
       "</div>" +
+      button("Atelier", "Draw a shirt print", false, true) +
+      tour.accessories() +
+      tour.poses() +
       choices("skin", "Skin", skins) +
       choices("hair", "Hair color", hairs) +
       choices("style", "Hair", [0, 1, 2], ["Waves", "Buns", "Bob"], (i) =>
@@ -341,6 +401,7 @@ function show(n) {
       button("Studio", "Try a style brief", false, true);
   if (n === "Decor")
     html =
+      button("Themes", "Choose a theme", false, true) +
       button("Shop", "Browse the item shop", false, true) +
       button("Arrange", "Arrange this room", false, true) +
       choices("rug", "Rug", ["#c8affe", pink, blue, mint, gold, "#ff9071"]) +
@@ -414,15 +475,20 @@ function show(n) {
       .querySelector('button[data-act="' + previous + '"]')
       ?.focus({ preventScroll: true });
 }
-function photo() {
+function photo(
+  art = scene(),
+  width = 1440,
+  height = 900,
+  file = "peachy-place.png",
+) {
   const img = new Image();
   img.onload = () => {
     const canvas = document.createElement("canvas");
-    canvas.width = 2160;
-    canvas.height = 1350;
-    canvas.getContext("2d").drawImage(img, 0, 0, 2160, 1350);
+    canvas.width = width * 1.5;
+    canvas.height = height * 1.5;
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
     const a = document.createElement("a");
-    a.download = "peachy-place.png";
+    a.download = file;
     a.href = canvas.toDataURL();
     if (window.PeachyAndroid?.savePhoto) {
       window.PeachyAndroid.savePhoto(a.href);
@@ -435,9 +501,9 @@ function photo() {
   img.src =
     "data:image/svg+xml;charset=utf-8," +
     encodeURIComponent(
-      svg(scene(), "0 0 1440 900").replace(
+      svg(art, "0 0 " + width + " " + height).replace(
         "<svg ",
-        '<svg width="1440" height="900" ',
+        '<svg width="' + width + '" height="' + height + '" ',
       ),
     );
 }
@@ -453,6 +519,17 @@ function action(str) {
   let [a, k, i] = str.split(":");
   i = Number(i);
   beep();
+  if (huntGame.isHunting() && a !== "safari") return;
+  if (a === "Atelier" || a === "atelier") return atelier.action(a, k, i);
+  const destination = ["Dive", "Stars", "Sundae", "Echo"].indexOf(a);
+  if (destination >= 0 && s.room !== destination + 5) visit(destination + 5);
+  if (["Dive", "Stars", "dive", "stars"].includes(a))
+    return tides.action(a, k, i);
+  if (["Echo", "Sundae", "echo", "sundae"].includes(a))
+    return carnival.action(a, k, i);
+  if (a === "tour") return tour.action(k, i);
+  if (a === "theme") return themes.action(k, i);
+  if (a === "safari") return huntGame.action(k, i);
   if (a === "Stories" || a === "story") return stories.action(a, k, i);
   if (a === "claim") return club.claim(k, i);
   if (a === "Studio" || a === "studio") return studio.action(a, k, i);
@@ -511,12 +588,13 @@ function action(str) {
         ],
         couch: [mint, pink, lilac, blue, gold, "#ff9967"],
       }[k]?.[i] ?? i;
-    if (s[k] === value) return;
+    if (s[k] === value && !(k === "print" && atelier.badge())) return;
     if (i >= 3 && !s.owned.includes(k + i)) {
       if (s.stars < 10) return notify("Complete wishes for more stars");
       s.stars -= 10;
       s.owned.push(k + i);
     }
+    if (k === "print") atelier.clearBadge();
     s[k] = value;
     complete(view);
     return show(view);
@@ -564,6 +642,8 @@ function action(str) {
   show(a);
 }
 document.addEventListener("click", (ev) => {
+  const object = ev.target.closest("#stage [data-prop]");
+  if (object) return action(object.dataset.prop);
   const layout = ev.target.closest(".layout");
   if (layout) {
     const rect = layout.getBoundingClientRect();
@@ -736,3 +816,6 @@ function flip(i) {
     } else if (modal.open && view === "Pairs") show("Pairs");
   }, 550);
 }
+
+huntGame.openInvite();
+window.addEventListener("hashchange", huntGame.openInvite);

@@ -1,0 +1,540 @@
+/* Candy Fair and Lantern Wood */
+dialog:is([data-view="Sundae"], [data-view="Echo"]) {
+  margin: auto;
+  width: min(96vw, 498px);
+  max-width: 96vw;
+  padding: 12px 16px 16px;
+  max-height: 96dvh;
+}
+dialog:is([data-view="Sundae"], [data-view="Echo"]) #heading {
+  position: static;
+  margin: 0 0 6px;
+  padding: 0;
+  font-size: 24px;
+}
+dialog:is([data-view="Sundae"], [data-view="Echo"])::backdrop {
+  background: #31183075;
+  backdrop-filter: blur(2px);
+}
+dialog:is([data-view="Sundae"], [data-view="Echo"]) #heading > svg {
+  width: 43px;
+}
+.Sundae,
+.Echo {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+  gap: 11px;
+  text-align: center;
+}
+.Sundae button,
+.Echo button {
+  font-size: 15px;
+  padding: 9px 3px 12px;
+  min-height: 43px;
+  border-radius: 17px;
+  border-width: 2.5px;
+  box-shadow:
+    inset 0 -4px #ffdfce,
+    0 3px 0 var(--ink);
+}
+:is(.Sundae, .Echo) button.active {
+  background: #ff9ebd;
+  box-shadow:
+    inset 0 -4px #ed7598,
+    0 3px var(--ink);
+}
+:is(.Sundae, .Echo) button:disabled {
+  cursor: default;
+  transform: none;
+}
+.cf-dials,
+.cf-foot {
+  display: flex;
+  gap: 9px;
+}
+.cf-dials button,
+.cf-foot button {
+  flex: 1;
+}
+.cf-foot button:disabled,
+.cf-flavors button:disabled {
+  opacity: 0.65;
+}
+.cf-counter {
+  display: grid;
+  grid-template-columns: 25% 1fr 25%;
+  align-items: center;
+  border-radius: 24px;
+  padding: 9px 4px 6px;
+  font-size: 20px;
+  background: linear-gradient(115deg, #ffd58c, #ffc1bf 50%, #ffc1e0);
+  position: relative;
+  overflow: hidden;
+}
+.cf-counter::before {
+  content: "";
+  position: absolute;
+  height: 10px;
+  inset: 0 0 auto;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--rose) 0 19px,
+    #fffafa 19px 38px
+  );
+}
+.cf-counter svg {
+  height: 120px;
+}
+.cf-counter small {
+  font-size: 13px;
+  color: var(--ink);
+  margin-block: 4px;
+}
+.cf-recipe,
+.cf-flavors {
+  display: grid;
+  gap: 8px;
+}
+.cf-recipe {
+  grid-template-columns: repeat(auto-fit, minmax(11%, 1fr));
+  border-radius: 16px;
+  background: #ffe0ca;
+  padding: 6px;
+  gap: 3px;
+}
+.cf-recipe span {
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 3px 0;
+}
+.cf-recipe svg {
+  height: 38px;
+}
+.cf-recipe small {
+  color: var(--ink);
+  font-size: 12px;
+}
+.cf-checked {
+  background: #b3ebca;
+}
+.cf-recipe .cf-next {
+  background: white;
+  border-color: var(--ink);
+}
+.cf-help {
+  display: grid;
+  place-content: center;
+  min-height: 32px;
+  font-size: 16px;
+  line-height: 1.32;
+}
+.cf-time {
+  font-size: 14px;
+  color: #993555;
+}
+.cf-flavors {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.cf-flavors button {
+  padding: 3px 0 9px;
+}
+.cf-flavors svg {
+  height: 45px;
+}
+.cf-win {
+  padding: 14px;
+  font-size: 20px;
+  border-radius: 17px;
+  background: linear-gradient(125deg, #aeead8, #ffffb0);
+  color: #443056;
+}
+.cf-win small {
+  color: #63374a;
+}
+.cf-echo {
+  position: relative;
+  isolation: isolate;
+  padding: 14px;
+  color: white;
+  border-radius: 23px;
+  background: linear-gradient(#352555, #695096 62%, #304b69);
+}
+.cf-echo::before {
+  position: absolute;
+  z-index: -1;
+  inset: 5%;
+  content: "";
+  background: radial-gradient(circle at 30% 60%, #f6f4ac88 1px, transparent 2px)
+    0 0 / 39px 34px;
+}
+.cf-trail {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  padding: 10px 0 15px;
+}
+.cf-trail span {
+  width: min(28px, 7vw);
+  border-radius: 18px;
+  color: #512b57;
+  background: #fff3ac;
+  font-size: 16px;
+  padding: 3px 0;
+}
+.cf-round {
+  font-size: 16px;
+}
+.cf-pads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.cf-pads button {
+  position: relative;
+  isolation: isolate;
+  background: #493966;
+  border: 3px solid var(--halo);
+  box-shadow:
+    0 5px #322345,
+    inset 0 -5px #0002;
+  color: white;
+  padding: 3px 5px 10px;
+}
+.cf-pads button strong {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: var(--halo);
+  padding: 4px;
+  border-radius: 50%;
+  width: 26px;
+  font-size: 15px;
+  color: #36243c;
+}
+.cf-pads svg {
+  height: 92px;
+}
+.cf-pads button.cf-lit,
+.cf-pads button:active:not([disabled]) {
+  background: var(--halo);
+  border-color: #fff9c2;
+  color: #311e42;
+  box-shadow:
+    0 0 24px 3px var(--halo),
+    inset 0 -3px #0002;
+}
+.cf-pads button.cf-lit strong {
+  background: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #stage .cf-ride,
+  #stage .cf-cab {
+    transform-origin: 0 0;
+    animation: cf-spin 55s linear infinite;
+  }
+  #stage .cf-cab {
+    animation-direction: reverse;
+  }
+  #stage .cf-pulse {
+    animation: cf-pulse 3s ease-in-out infinite;
+  }
+  #stage .cf-float {
+    animation: cf-float 4s ease-in-out infinite;
+  }
+  #stage .cf-sway {
+    transform-origin: 0 0;
+    animation: cf-sway 4.5s ease-in-out infinite;
+  }
+  .cf-win {
+    animation: cf-reveal 0.36s ease-out;
+  }
+  .cf-lit svg {
+    animation: cf-reveal 0.17s ease-out;
+  }
+  @keyframes cf-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes cf-pulse {
+    50% {
+      opacity: 0.2;
+    }
+  }
+  @keyframes cf-float {
+    50% {
+      transform: translateY(-13px);
+    }
+  }
+  @keyframes cf-sway {
+    0%,
+    100% {
+      transform: rotate(-7deg);
+    }
+    50% {
+      transform: rotate(7deg);
+    }
+  }
+  @keyframes cf-reveal {
+    from {
+      opacity: 0.6;
+      transform: scale(0.87);
+    }
+    70% {
+      transform: scale(1.04);
+    }
+  }
+}
+@media (max-width: 440px), (max-height: 670px) {
+  dialog:is([data-view="Sundae"], [data-view="Echo"]) {
+    padding: 9px 10px 12px;
+    max-height: 97dvh;
+  }
+  .Sundae,
+  .Echo {
+    gap: 9px;
+  }
+  .Sundae button,
+  .Echo button {
+    font-size: 14px;
+  }
+  .cf-counter svg {
+    height: 98px;
+  }
+  .cf-counter {
+    font-size: 16px;
+  }
+  .cf-counter small {
+    font-size: 12px;
+  }
+  .cf-recipe small {
+    font-size: 11px;
+  }
+  .cf-recipe svg {
+    height: 27px;
+  }
+  .cf-dials,
+  .cf-foot,
+  .cf-flavors {
+    gap: 7px;
+  }
+  .cf-pads svg {
+    height: 74px;
+  }
+  .cf-help {
+    font-size: 14px;
+  }
+  .cf-echo {
+    padding: 9px 8px 13px;
+  }
+  .cf-pads {
+    gap: 10px;
+  }
+  .cf-pads button strong {
+    font-size: 13px;
+    width: 21px;
+    top: 4px;
+    left: 3px;
+  }
+}
+@media (max-height: 615px) {
+  .cf-counter svg {
+    height: 78px;
+  }
+  .cf-flavors svg {
+    height: 31px;
+  }
+  .cf-pads svg {
+    height: 54px;
+  }
+  .cf-trail {
+    padding: 6px 0 9px;
+  }
+  .cf-echo .cf-round {
+    font-size: 14px;
+  }
+  .cf-help {
+    min-height: 22px;
+  }
+  .cf-time {
+    font-size: 13px;
+  }
+  .cf-win {
+    padding: 9px;
+    font-size: 16px;
+  }
+}
+@media (max-height: 540px) and (min-width: 540px) {
+  dialog:is([data-view="Sundae"], [data-view="Echo"]) {
+    width: min(99vw, 780px);
+    padding: 6px 10px 10px;
+  }
+  dialog:is([data-view="Sundae"], [data-view="Echo"]) #heading {
+    margin-bottom: 3px;
+    font-size: 20px;
+  }
+  dialog:is([data-view="Sundae"], [data-view="Echo"]) #heading > svg,
+  dialog:is([data-view="Sundae"], [data-view="Echo"]) #heading button {
+    width: 34px;
+  }
+  .Sundae,
+  .Echo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: auto;
+    align-items: stretch;
+  }
+  .cf-counter,
+  .cf-recipe,
+  .cf-dials,
+  .cf-echo {
+    grid-column: 1;
+  }
+  .cf-help,
+  .cf-foot,
+  .cf-win,
+  .cf-flavors {
+    grid-column: 2;
+  }
+  .cf-counter {
+    min-height: 90px;
+  }
+  .cf-help,
+  .cf-win {
+    grid-row: 1;
+  }
+  .cf-flavors {
+    grid-row: 2/4;
+    align-self: center;
+  }
+  .cf-foot {
+    grid-row: 4;
+  }
+  .Sundae:has(.cf-win) .cf-foot {
+    grid-row: 2;
+  }
+  .Sundae:has(.cf-win) .cf-counter {
+    grid-row: 1/3;
+  }
+  .Sundae .cf-recipe {
+    grid-row: 3/5;
+  }
+  .Echo .cf-echo {
+    grid-row: 1/4;
+  }
+  .Echo .cf-dials {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .Echo .cf-help,
+  .Echo .cf-win {
+    grid-row: 2;
+  }
+  .Echo .cf-foot {
+    grid-row: 3;
+    align-self: end;
+  }
+  .Echo .cf-dials {
+    align-self: start;
+  }
+  .Echo .cf-pads button {
+    padding: 0 4px 4px;
+  }
+  .Echo .cf-pads svg {
+    height: clamp(32px, 17dvh, 75px);
+  }
+  .cf-recipe {
+    align-items: center;
+  }
+  .cf-recipe small {
+    font-size: 10px;
+  }
+  .cf-recipe svg {
+    height: 32px;
+  }
+  .cf-flavors button {
+    font-size: 13px;
+  }
+  .cf-flavors svg {
+    height: 37px;
+  }
+}
+@media (max-width: 360px) {
+  .cf-round {
+    font-size: 14px;
+  }
+  .cf-recipe {
+    padding: 3px;
+    gap: 1px;
+  }
+  .cf-recipe small {
+    font-size: 10px;
+  }
+  .cf-counter small {
+    font-size: 11px;
+  }
+  .cf-dials button,
+  .cf-foot button,
+  .cf-flavors button {
+    font-size: 13px;
+  }
+}
+
+.cf-recipe .cf-checked {
+  position: relative;
+}
+.cf-recipe .cf-checked::after {
+  content: "✓";
+  position: absolute;
+  right: -3px;
+  top: -4px;
+  background: #275c48;
+  color: white;
+  font-size: 10px;
+  width: 15px;
+  height: 15px;
+  line-height: 15px;
+  border-radius: 50%;
+}
+@media (max-height: 335px) and (min-width: 540px) {
+  .cf-counter {
+    min-height: 70px;
+    padding-block: 8px 3px;
+  }
+  .cf-counter svg {
+    height: 63px;
+  }
+  .Echo .cf-pads svg {
+    height: 40px;
+  }
+  .cf-flavors svg {
+    height: 26px;
+  }
+  .cf-flavors button {
+    padding-bottom: 7px;
+  }
+  .cf-recipe svg {
+    height: 25px;
+  }
+  .Echo .cf-round {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  dialog:is([data-view="Sundae"], [data-view="Echo"]) #heading {
+    font-size: 20px;
+    gap: 7px;
+  }
+  dialog:is([data-view="Sundae"], [data-view="Echo"]) #heading > svg {
+    width: 35px;
+  }
+}
+
+/* Pause background motion during a game, especially on lower power phones. */
+body:has(dialog[open])
+  #stage
+  :is(.cf-ride, .cf-cab, .cf-pulse, .cf-float, .cf-sway) {
+  animation-play-state: paused;
+}

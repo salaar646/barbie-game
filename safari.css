@@ -1,0 +1,235 @@
+.hunting :is(nav, header, #wish, #club, #location, #themes) {
+  display: none;
+}
+.hunting #stage [data-act]:not(.trinket),
+.hunting #stage [data-drag],
+.hunting #stage [data-act]:not(.trinket) * {
+  pointer-events: none;
+  touch-action: auto;
+}
+.hunting #stage .trinket {
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.trinket:focus-visible {
+  outline: 5px dashed var(--ink);
+}
+#seek-goals,
+#seek-tools {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 2;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  border: 3px solid;
+  box-shadow: 0 4px var(--ink);
+  background: #fffcf0;
+  padding: 7px 13px;
+  border-radius: 25px;
+}
+#seek-goals {
+  top: max(12px, env(safe-area-inset-top));
+}
+#seek-goals svg {
+  width: clamp(31px, 10vw, 56px);
+}
+#seek-goals span {
+  position: relative;
+}
+#seek-goals .found svg {
+  opacity: 0.35;
+}
+#seek-goals .found::after {
+  content: "✓";
+  font-size: 27px;
+  position: absolute;
+  color: #088265;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+#seek-tools {
+  bottom: max(16px, env(safe-area-inset-bottom));
+  font-size: 15px;
+  padding: 5px 6px 9px;
+}
+#seek-tools button {
+  border-radius: 17px;
+  padding: 9px 17px 12px;
+}
+#seek-tools button:last-child {
+  background: #ffedac;
+}
+dialog[data-view="Safari"] {
+  margin: auto;
+  width: min(94vw, 545px);
+}
+.Safari button {
+  font-size: 15px;
+  padding: 7px 2px 10px;
+}
+.Safari button svg {
+  height: 52px;
+  margin-bottom: 3px;
+}
+.Safari .active {
+  background: #b6f3da;
+  box-shadow:
+    inset 0 -5px #86d1b7,
+    0 4px var(--ink);
+}
+.Safari small {
+  color: var(--ink);
+}
+.treasure-path {
+  background: #e8ddff;
+  border-radius: 20px;
+  padding: 12px 3px;
+  font-size: 16px;
+}
+.treasure-path div {
+  display: flex;
+  gap: 1px;
+  margin-top: 6px;
+}
+.treasure-path svg {
+  height: auto;
+  max-height: 48px;
+}
+.treasure-path span {
+  flex: 1;
+  filter: grayscale(1);
+  opacity: 0.42;
+}
+.treasure-path .collected {
+  filter: none;
+  opacity: 1;
+}
+.hunt-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 6px;
+  background: #ffe996;
+  border-radius: 18px;
+  padding: 8px 4px 12px;
+}
+.hunt-result button {
+  padding: 9px 12px;
+}
+@media (max-width: 540px), (max-height: 570px) {
+  dialog[data-view="Safari"] {
+    padding: 12px;
+  }
+  .Safari {
+    gap: 9px 6px;
+  }
+  .Safari button,
+  .Safari small {
+    font-size: 12px;
+    border-radius: 17px;
+  }
+  .Safari button svg {
+    height: 40px;
+  }
+  .Safari p,
+  .treasure-path {
+    font-size: 14px;
+  }
+  #seek-goals,
+  #seek-tools {
+    gap: 5px;
+    font-size: 14px;
+  }
+  #seek-tools {
+    bottom: max(7px, env(safe-area-inset-bottom));
+    padding: 2px 3px 5px;
+  }
+  #seek-tools button {
+    padding: 7px 12px 10px;
+  }
+  #seek-goals {
+    top: max(7px, env(safe-area-inset-top));
+    padding: 4px 10px;
+  }
+  #seek-goals svg {
+    width: min(11vw, 10dvh);
+  }
+}
+.Safari button[data-act="Challenge"] {
+  background: linear-gradient(110deg, #ffe798, #ffdeb2);
+  box-shadow:
+    inset 0 -5px #ffbc7a,
+    0 4px var(--ink);
+  font-size: 15px;
+  padding: 10px 6px 13px;
+}
+dialog[data-view="Challenge"] {
+  margin: auto;
+  width: min(94vw, 420px);
+}
+.Challenge {
+  gap: 7px;
+}
+.challenge {
+  border-radius: 19px;
+  padding: 14px 12px;
+  background: linear-gradient(135deg, #cff3fc, #dac1ff);
+}
+.challenge label,
+.challenge input {
+  display: block;
+  width: 100%;
+}
+.challenge input {
+  font: inherit;
+  color: var(--ink);
+  background: #fffef7;
+  text-align: center;
+  border: 2px solid;
+  border-radius: 16px;
+  margin: 9px auto;
+  padding: 8px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.challenge #invite-code {
+  font-size: 30px;
+  letter-spacing: 7px;
+}
+.challenge #invite-link {
+  font-size: 16px;
+  font-weight: 400;
+  text-align: left;
+  margin-bottom: 0;
+}
+.invite-controls {
+  display: flex;
+  gap: 9px;
+}
+.invite-controls button {
+  flex: 1;
+}
+.Challenge p {
+  font-size: 15px;
+  line-height: 1.36;
+}
+@media (max-width: 380px) {
+  .Challenge p {
+    font-size: 13px;
+  }
+  .challenge {
+    padding: 9px 7px;
+  }
+  .Safari button[data-act="Challenge"] {
+    font-size: 13px;
+  }
+}
+@media (min-width: 740px) and (min-aspect-ratio: 8/5) {
+  #seek-tools span {
+    display: none;
+  }
+}

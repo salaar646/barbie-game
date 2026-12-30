@@ -61,7 +61,10 @@ const studio = (() => {
       ),
     ][i];
   function draw(o = s) {
+    const gear = o === s ? (s.tour?.wear ?? -1) : (o.gear ?? -1);
+    const pixels = o === s ? s.atelier?.badge : o.pixels;
     return (
+      tour.behind(gear) +
       avatar(
         skins[s.skin],
         hairs[s.hair],
@@ -69,8 +72,11 @@ const studio = (() => {
         skirts[o.skirt],
         o.style,
         o.hat,
-        motif(o.print),
-      ) + glasses(o.specs)
+        (pixels && atelier.badge(pixels)) || motif(o.print),
+        o.pose ?? 0,
+      ) +
+      glasses(o.specs) +
+      tour.dress(gear)
     );
   }
   function extras() {
@@ -93,7 +99,12 @@ const studio = (() => {
           (look
             ? button(
                 "studio:wear:" + i,
-                svg(draw(look), "-125 -180 250 380") + "Wear",
+                svg(
+                  draw(look),
+                  tour.behind(look.gear ?? -1)
+                    ? "-165 -190 330 390"
+                    : "-125 -180 250 380",
+                ) + "Wear",
               )
             : "<span>Slot " + (i + 1) + "</span>") +
           button("studio:save:" + i, look ? "Replace" : "Save") +
@@ -161,14 +172,22 @@ const studio = (() => {
   }
   function action(a, k, i) {
     if (k === "save") {
-      state().slots[i] = copy();
+      state().slots[i] = {
+        ...copy(),
+        pose: s.pose ?? 0,
+        gear: s.tour?.wear ?? -1,
+        pixels: s.atelier?.badge,
+      };
       paint();
       show("Style");
       notify("Outfit saved");
       return;
     }
     if (k === "wear") {
-      Object.assign(s, state().slots[i]);
+      const { gear, pixels, ...outfit } = state().slots[i];
+      atelier.restoreBadge(pixels);
+      tour.equip(gear ?? -1);
+      Object.assign(s, { pose: 0 }, outfit);
       complete("Style");
       show("Style");
       return;
@@ -203,6 +222,7 @@ const studio = (() => {
       if (remaining.length) {
         note = "Still to match · " + remaining.map((t) => labels[t]).join(", ");
       } else {
+        atelier.clearBadge();
         Object.assign(s, draft);
         state().round++;
         const reward = 4 * Object.keys(brief).length;

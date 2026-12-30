@@ -150,8 +150,7 @@ section.Arcade {
 .Arcade .ac-lane:hover:enabled b {
   background: #99efc9;
 }
-.Arcade .ac-actions button,
-.Arcade .ac-hub {
+.Arcade .ac-actions button {
   min-height: 46px;
   padding: 7px 14px 11px;
 }
@@ -192,36 +191,6 @@ section.Arcade {
 }
 .Arcade .ac-order svg {
   width: min(8%, 29px);
-}
-.Arcade .ac-card {
-  display: flex;
-  gap: 10px;
-  padding: 12px 14px 16px;
-  align-items: center;
-  background: linear-gradient(115deg, var(--tint) 23%, #fffcf4);
-  box-shadow:
-    inset 0 -5px #81314c18,
-    0 4px var(--ink);
-  font-size: clamp(18px, 4.8vw, 22px);
-  text-align: left;
-}
-.Arcade .ac-card svg {
-  width: 23%;
-  flex-shrink: 0;
-}
-.Arcade .ac-card small {
-  display: block;
-  margin-top: 4px;
-  font-size: 13px;
-  text-align: left;
-}
-.Arcade .ac-card b {
-  margin-left: auto;
-  font-size: 32px;
-}
-.Arcade .ac-hub {
-  align-self: center;
-  min-width: 45%;
 }
 @media (max-height: 680px) {
   section.Arcade {
@@ -291,30 +260,6 @@ section.Arcade {
     font-size: 13px;
     padding-inline: 9px;
   }
-  section.Arcade:has(.ac-card) {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .Arcade .ac-hub {
-    grid-column: 1/-1;
-    justify-self: center;
-  }
-  .Arcade .ac-card {
-    flex-direction: column;
-    padding: 6px 5px 11px;
-    font-size: 16px;
-    gap: 4px;
-    text-align: center;
-  }
-  .Arcade .ac-card svg {
-    width: 60px;
-  }
-  .Arcade .ac-card b {
-    display: none;
-  }
-  .Arcade .ac-card small {
-    text-align: center;
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .Arcade .ac-pipe.touched svg {
@@ -361,5 +306,183 @@ section.Arcade {
   }
   section.Pairs h3 {
     font-size: 16px;
+  }
+}
+
+/* The picker shares its dialog with the two full-size puzzle boards. */
+dialog:has(.Arcade .ac-picker) {
+  width: min(96vw, 764px);
+  max-width: 96vw;
+  padding: 14px 20px 20px;
+  max-height: 96dvh;
+}
+dialog:has(.Arcade .ac-picker)::backdrop {
+  background: #32163766;
+  backdrop-filter: blur(3px);
+}
+dialog:has(.Arcade .ac-picker) #heading {
+  position: static;
+  padding: 0;
+  margin: 0 2px 6px;
+  background: transparent;
+}
+.Arcade .ac-picker {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+.Arcade .ac-group {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.Arcade .ac-group::after {
+  content: "";
+  flex: 1;
+  border-top: 3px dotted #dfaa95;
+}
+.Arcade .ac-group h3 {
+  font-size: 19px;
+  margin: 0;
+}
+.Arcade .ac-group button {
+  order: 1;
+  font-size: 15px;
+  padding: 5px 15px 8px;
+  min-width: 76px;
+  border: 2px solid var(--ink);
+  box-shadow:
+    inset 0 -3px #ffe3bd,
+    0 2px var(--ink);
+}
+.Arcade .ac-card {
+  overflow: hidden;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0 12px;
+  background: var(--paper);
+  font-size: clamp(14px, 2.3vw, 17px);
+  line-height: 1.2;
+  box-shadow:
+    inset 0 -5px #ffdfce,
+    0 4px var(--ink);
+}
+.Arcade .ac-card .ac-poster {
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  height: clamp(65px, 13dvh, 94px);
+  margin-bottom: 7px;
+  background: linear-gradient(150deg, #ffffff55, transparent 75%), var(--tint);
+  border-bottom: 2px solid #66394b44;
+}
+.Arcade .ac-poster svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  height: 100%;
+}
+.Arcade .ac-card small {
+  margin-top: 3px;
+  font-size: 13px;
+  color: #91455d;
+}
+.Arcade .ac-picker button:focus-visible {
+  outline: 4px solid #215cbe;
+  outline-offset: 2px;
+}
+
+@media (max-width: 639px) and (min-height: 551px), (max-width: 519px) {
+  dialog:has(.Arcade .ac-picker) {
+    width: min(95vw, 448px);
+    padding: 10px 12px 12px;
+  }
+  .Arcade .ac-picker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .Arcade .ac-group h3 {
+    font-size: 16px;
+  }
+  .Arcade .ac-group button {
+    padding: 4px 9px 6px;
+    font-size: 14px;
+    min-width: 62px;
+  }
+  .Arcade .ac-card {
+    border-width: 2.5px;
+    border-radius: 18px;
+    font-size: 15px;
+  }
+  .Arcade .ac-card .ac-poster {
+    height: clamp(43px, calc(23dvh - 99px), 86px);
+    margin-bottom: 4px;
+  }
+  .Arcade .ac-card small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 639px) and (max-height: 680px) {
+  .Arcade .ac-card {
+    font-size: 14px;
+    padding-bottom: 10px;
+  }
+  .Arcade .ac-card small {
+    margin-top: 1px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 639px) and (max-height: 620px) {
+  .Arcade .ac-card small {
+    display: none;
+  }
+}
+@media (min-width: 520px) and (max-height: 550px) {
+  dialog:has(.Arcade .ac-picker) {
+    padding: 7px 10px 10px;
+    width: min(96vw, 715px);
+  }
+  .Arcade .ac-picker {
+    gap: 8px 10px;
+  }
+  .Arcade .ac-group h3 {
+    font-size: 15px;
+  }
+  .Arcade .ac-group button {
+    font-size: 13px;
+    padding: 3px 8px 5px;
+    min-width: 58px;
+  }
+  .Arcade .ac-card {
+    border-radius: 15px;
+    font-size: clamp(12px, 2.1vw, 15px);
+    border-width: 2px;
+    padding-bottom: 8px;
+  }
+  .Arcade .ac-card .ac-poster {
+    height: clamp(36px, calc(43dvh - 94px), 86px);
+    margin-bottom: 3px;
+  }
+  .Arcade .ac-card small {
+    display: none;
+  }
+  dialog:has(.Arcade .ac-picker) #heading {
+    font-size: 20px;
+    margin-bottom: 3px;
+  }
+  dialog:has(.Arcade .ac-picker) #heading button {
+    width: 33px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (pointer: fine) {
+  .Arcade .ac-poster svg {
+    transition: transform 0.18s ease-out;
+  }
+  .Arcade .ac-card:hover .ac-poster svg {
+    transform: translateY(-2px) scale(1.05);
   }
 }
