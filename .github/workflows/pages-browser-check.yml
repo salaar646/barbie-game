@@ -33,6 +33,7 @@ jobs:
   safari:
     name: Mobile WebKit touch tests
     runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
     timeout-minutes: 8
     env:
       GAME_URL: https://salaar646.github.io/barbie-game/
@@ -42,6 +43,5 @@ jobs:
         with:
           persist-credentials: false
       - run: npm install --ignore-scripts --no-save --no-audit playwright@1.56.1
-      - run: npx playwright install --with-deps webkit
       - name: Touch gameplay and saving
         run: node club-smoke.cjs
