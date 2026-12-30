@@ -1,0 +1,30 @@
+name: Test live Peachy Place
+on:
+  push:
+    branches: [pages-browser-check]
+permissions:
+  contents: read
+jobs:
+  live:
+    name: Live desktop and touch tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GAME_URL: https://salaar646.github.io/barbie-game/
+      CHROMIUM: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check published assets
+        run: |
+          for f in index.html *.css *.js; do
+            curl --fail --retry 3 --silent --show-error "${GAME_URL}$f" | cmp - "$f"
+          done
+      - run: npm install --ignore-scripts --no-save --no-audit playwright@1.56.1
+      - name: Desktop and phone
+        run: node smoke.cjs
+      - name: Touch gameplay and saving
+        run: node club-smoke.cjs
+      - name: Touch fishing and stories
+        run: node pier-smoke.cjs
