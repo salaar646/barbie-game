@@ -1,0 +1,546 @@
+/* Room controls and the illustrated travel map */
+#themes {
+  position: fixed;
+  top: 204px;
+  left: 2.3%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  padding: 8px 14px 12px 8px;
+  background: #eedbff;
+  box-shadow:
+    inset 0 -5px #d3aef5,
+    0 4px var(--ink);
+}
+#themes svg {
+  width: 44px;
+}
+nav button[data-act="Tour"] {
+  background: linear-gradient(#fff5a8, #ffcd68);
+  box-shadow:
+    inset 0 -5px #ffad57,
+    0 4px var(--ink);
+  position: relative;
+}
+nav [data-act="Tour"]::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  top: 8%;
+  right: 5%;
+  background: #fffefa;
+  clip-path: polygon(
+    50% 0,
+    65% 36%,
+    100% 50%,
+    65% 65%,
+    50% 100%,
+    35% 65%,
+    0 50%,
+    35% 35%
+  );
+}
+nav {
+  gap: clamp(6px, 0.85vw, 15px);
+}
+#stage [data-act] {
+  cursor: pointer;
+}
+#stage [data-drag] {
+  cursor: grab;
+}
+#stage [data-drag]:active {
+  cursor: grabbing;
+}
+button[data-act="Tour"] svg {
+  filter: drop-shadow(0 2px 0 #86403b30);
+}
+dialog:is(
+    [data-view="Tour"],
+    [data-view="Postcard"],
+    [data-view="Passport"],
+    [data-view="Home"],
+    [data-view="Themes"]
+  ) {
+  margin: auto;
+  width: min(94vw, 700px);
+  padding: 14px 20px;
+  max-height: 94dvh;
+}
+dialog:is(
+    [data-view="Tour"],
+    [data-view="Postcard"],
+    [data-view="Passport"],
+    [data-view="Home"],
+    [data-view="Themes"]
+  )
+  #heading {
+  top: -14px;
+  margin-bottom: 6px;
+}
+dialog:is(
+    [data-view="Tour"],
+    [data-view="Postcard"],
+    [data-view="Passport"],
+    [data-view="Home"],
+    [data-view="Themes"]
+  )::backdrop {
+  background: #32163766;
+  backdrop-filter: blur(3px);
+}
+dialog[data-view="Tour"] {
+  width: min(94vw, 82dvh, 770px);
+}
+.Tour,
+.Postcard,
+.Passport {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tour-map {
+  background: linear-gradient(
+    155deg,
+    #aeece5,
+    #79d3fa 55%,
+    #a9dbf7 78%,
+    #b5d9fb
+  );
+  border: 3px solid;
+  border-radius: 24px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  overflow: hidden;
+  isolation: isolate;
+  gap: 10px 3%;
+  padding: 10px 0 18px;
+}
+.map-art {
+  inset: 0;
+  position: absolute;
+  z-index: -1;
+}
+.map-art svg {
+  width: 100%;
+  height: 100%;
+}
+.place {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.place button:first-child {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  width: 93%;
+}
+.place button:first-child span {
+  font-size: clamp(14px, 2.7vw, 21px);
+  margin: -10px 0 6px;
+  color: #643551;
+  -webkit-text-stroke: 5px #fffdfa;
+  paint-order: stroke;
+  font-weight: bold;
+  filter: drop-shadow(0 2px 0 #54407f49);
+}
+.place button:first-child svg {
+  height: clamp(70px, 16dvh, 152px);
+  filter: drop-shadow(0 4px 0 #0b65a72c);
+}
+.place button + button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(#fffdfa 60%, var(--tint));
+  box-shadow: 0 3px var(--ink);
+  font-size: clamp(13px, 2vw, 17px);
+  border-width: 2px;
+  padding: 4px 10px 5px;
+}
+.place button + button svg {
+  height: 31px;
+  width: 31px;
+}
+.trip-tools,
+.trip-top {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 10px;
+}
+.trip-tools button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 4px 12px;
+}
+.trip-tools svg {
+  height: 41px;
+  width: 45px;
+}
+.trip-top {
+  align-items: center;
+  text-align: center;
+}
+.trip-top button {
+  padding: 8px 15px 11px;
+}
+.pass-row {
+  display: grid;
+  grid-template-columns: 1.25fr repeat(3, 1fr);
+  gap: 10px;
+  padding: 11px 12px 15px;
+  background: linear-gradient(115deg, var(--tint), #fff9e5 95%);
+  align-items: center;
+  border-radius: 20px;
+  text-align: center;
+}
+.pass-row small {
+  font-size: 13px;
+  color: var(--ink);
+}
+.pass-row div > button {
+  padding: 5px 12px 9px;
+  font-size: 14px;
+  margin-top: 5px;
+}
+.pass-row > button svg {
+  height: 56px;
+}
+.pass-row .pending svg {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+.pass-row div b {
+  font-size: 18px;
+}
+.card-picture > svg {
+  width: min(100%, 70dvh);
+  margin: auto;
+  height: auto;
+  border-radius: 12px;
+  transform: rotate(-1deg);
+  box-shadow: 0 3px 10px #66394b2e;
+}
+.card-picture {
+  padding: 8px;
+  background: #bfaece;
+  border-radius: 15px;
+}
+.Home button[data-act^="room"] {
+  padding: 5px 5px 11px;
+  border-radius: 16px;
+}
+.Home button[data-act^="room"] svg {
+  border-radius: 11px;
+  margin-bottom: 5px;
+}
+
+.Home .wide {
+  align-items: center;
+  justify-content: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .place button:first-child svg {
+    animation: travel 4s ease-in-out infinite;
+  }
+  .place:nth-child(odd) button:first-child svg {
+    animation-delay: -2s;
+  }
+  @keyframes travel {
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+  .tour-wings {
+    transform-origin: center;
+    animation: wing-flap 3s ease-in-out infinite;
+    transform-box: fill-box;
+  }
+  @keyframes wing-flap {
+    50% {
+      transform: scaleX(0.92);
+    }
+  }
+  dialog[open]:is(
+      [data-view="Tour"],
+      [data-view="Home"],
+      [data-view="Themes"]
+    ) {
+    animation: reveal 0.2s ease-out;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+}
+@media (max-width: 680px), (max-height: 560px) {
+  #themes {
+    top: 142px;
+    padding: 4px 9px 8px 4px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  #themes svg {
+    width: 32px;
+  }
+  nav button {
+    width: clamp(44px, 14.8vw, 78px);
+    padding-inline: 2px;
+  }
+  dialog:is(
+      [data-view="Tour"],
+      [data-view="Postcard"],
+      [data-view="Passport"],
+      [data-view="Home"],
+      [data-view="Themes"]
+    ) {
+    padding: 10px;
+    max-height: 94dvh;
+  }
+  dialog:is(
+      [data-view="Tour"],
+      [data-view="Postcard"],
+      [data-view="Passport"],
+      [data-view="Home"],
+      [data-view="Themes"]
+    )
+    #heading {
+    top: -10px;
+    margin: 0;
+  }
+  .Tour p,
+  .Passport p {
+    font-size: 13px;
+  }
+  .trip-top {
+    font-size: 14px;
+  }
+  .trip-tools button,
+  .trip-top button {
+    padding: 6px 3px 9px;
+    font-size: 13px;
+    border-radius: 16px;
+  }
+  .trip-tools svg {
+    height: 32px;
+  }
+  .pass-row {
+    padding: 8px 4px 11px;
+    gap: 4px;
+  }
+  .pass-row small {
+    font-size: 11px;
+  }
+  .pass-row > button svg {
+    height: 36px;
+  }
+  .pass-row div b {
+    font-size: 14px;
+  }
+  .pass-row > button {
+    border-radius: 14px;
+    border-width: 2px;
+  }
+  .Home button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 480px) {
+  .tour-map {
+    padding: 10px 0 12px;
+    gap: 18px 0;
+  }
+  .place button:first-child svg {
+    height: clamp(75px, 23vw, 104px);
+  }
+  .place button:first-child span {
+    margin-top: -4px;
+  }
+  .place button + button {
+    gap: 3px;
+    padding: 5px;
+    font-size: 12px;
+    min-height: 37px;
+  }
+  .place button + button svg {
+    width: 23px;
+    height: 23px;
+  }
+  .trip-tools {
+    gap: 5px;
+  }
+  .trip-tools small {
+    font-size: 11px;
+  }
+  nav {
+    gap: 5px;
+  }
+  nav button {
+    border-width: 2px;
+    font-size: clamp(11px, 3vw, 14px);
+  }
+  .trip-tools button {
+    font-size: 12px;
+  }
+}
+@media (max-height: 560px) {
+  #themes {
+    top: 126px;
+  }
+  nav button {
+    width: clamp(45px, 10vw, 60px);
+  }
+  dialog[data-view="Tour"] {
+    width: min(94vw, 690px);
+  }
+  .Tour {
+    display: grid;
+    grid-template-columns: 1fr 23%;
+    padding: 0;
+  }
+  .Tour .trip-tools {
+    flex-direction: column;
+    grid-column: 2;
+  }
+  .Tour p {
+    display: none;
+  }
+  .tour-map {
+    gap: 5px;
+    padding: 1px 0 6px;
+  }
+  .place button:first-child svg {
+    height: clamp(46px, calc(44dvh - 81px), 134px);
+  }
+  .place button:first-child span {
+    margin: -3px 0 3px;
+    font-size: 14px;
+  }
+  .place button + button {
+    padding: 2px 5px 4px;
+    font-size: 13px;
+  }
+  .place button + button svg {
+    width: 21px;
+    height: 21px;
+  }
+  .trip-tools svg {
+    height: 25px;
+  }
+  dialog[data-view="Postcard"] {
+    width: min(94vw, 95dvh);
+  }
+}
+
+.daily-ticket {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffe396;
+  padding: 9px 13px 13px;
+  border-radius: 17px;
+  border: 2px dashed #cc795d;
+  font-size: 16px;
+}
+.daily-ticket span {
+  margin-right: auto;
+  white-space: nowrap;
+}
+.daily-ticket button {
+  font-size: 15px;
+  padding: 8px 12px 10px;
+  flex: 1;
+}
+.daily-ticket small {
+  color: #864049;
+  font-size: 13px;
+}
+.Tour p {
+  margin: 0;
+}
+@media (max-width: 540px), (max-height: 560px) {
+  .daily-ticket {
+    gap: 5px;
+    font-size: 13px;
+    padding: 6px 5px 9px;
+  }
+  .daily-ticket small {
+    font-size: 11px;
+  }
+  .daily-ticket button {
+    font-size: 12px;
+    padding: 6px 4px 9px;
+    border-width: 2px;
+    border-radius: 14px;
+  }
+}
+@media (max-height: 560px) {
+  .daily-ticket {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 380px) {
+  #heading {
+    font-size: 20px;
+    gap: 6px;
+  }
+  #heading > svg {
+    width: 36px;
+  }
+}
+@media (max-height: 780px) and (min-width: 541px) and (min-height: 561px) {
+  .place button:first-child svg {
+    height: clamp(80px, calc(35dvh - 163px), 131px);
+  }
+  .Tour {
+    gap: 8px;
+  }
+  .Tour p {
+    font-size: 13px;
+  }
+  .trip-tools button {
+    padding: 6px 4px 9px;
+  }
+  .trip-tools svg {
+    height: 27px;
+  }
+}
+.pose-actions {
+  display: flex;
+  gap: 7px;
+  justify-content: space-between;
+}
+.pose-actions button {
+  flex: 1;
+  padding: 9px 3px 12px;
+}
+body:not(.hunting) #stage [data-prop] {
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  body:not(.hunting) #stage [data-prop]:hover {
+    filter: drop-shadow(0 0 9px #fff1a6);
+  }
+}
+@media (max-width: 520px), (max-height: 530px) {
+  .pose-actions button {
+    font-size: 13px;
+    border-radius: 16px;
+  }
+}

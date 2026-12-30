@@ -17,6 +17,12 @@ const club = (() => {
     ["Bouquet", "Make a bouquet", "Garden", "Florist"],
     ["Studio", "Finish a style brief", "Studio", "Trendsetter"],
     ["Decor", "Change a room", "Decor", "Decorator"],
+    ["Dive", "Finish a pearl dive", "Dive", "Pearl diver"],
+    ["Stars", "Connect a constellation", "Stars", "Astronomer"],
+    ["Sundae", "Serve a sundae", "Sundae", "Sweet scooper"],
+    ["Echo", "Repeat a firefly pattern", "Echo", "Light keeper"],
+    ["Design", "Save a new design", "Atelier", "Pixel artist"],
+    ["Safari", "Finish a hunt", "Safari", "Treasure scout"],
   ];
   const itemIcons = [
     "Pier",
@@ -29,6 +35,12 @@ const club = (() => {
     "Garden",
     "Style",
     "Decor",
+    "Dive",
+    "Stars",
+    "Sundae",
+    "Echo",
+    "Atelier",
+    "Safari",
   ];
   const days = () => {
     const d = new Date();
@@ -131,6 +143,9 @@ const club = (() => {
     return (
       banner() +
       [
+        ["Tour", "Tour"],
+        ["Atelier", "Atelier"],
+        ["Safari", "Seek"],
         ["Garden", "Garden"],
         ["Pier", "Fishing"],
         ["Arcade", "Arcade"],
@@ -234,5 +249,6 @@ const club = (() => {
 function earn(activity, stars = 0) {
   s.stars += stars;
   club.record(activity);
+  tour.prize(activity);
   if (!["Harvest", "Bouquet", "Decor"].includes(activity)) garden.advance();
 }

@@ -1,0 +1,456 @@
+dialog[data-view="Atelier"] {
+  --at-gap: 12px;
+  --at-pad: 20px;
+  width: min(766px, 96vw);
+  max-width: 98vw;
+  max-height: 96dvh;
+  margin: auto;
+  padding: var(--at-pad);
+  background: #fff7ec;
+}
+dialog[data-view="Atelier"] #heading {
+  background: #fff7ec;
+  top: calc(-1 * var(--at-pad));
+  margin: 0 0 10px;
+  padding: 0 0 4px;
+}
+.Atelier {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding: 0 0 4px;
+  gap: 22px;
+  align-items: center;
+}
+.at-easel,
+.at-desk,
+.at-tray {
+  display: grid;
+  min-width: 0;
+  gap: var(--at-gap);
+}
+.at-mat {
+  width: 100%;
+  padding: 10px;
+  border-radius: 22px;
+  background: #f9a9bf;
+  border: 3px solid var(--ink);
+  box-shadow:
+    inset 0 -4px #e57a9b,
+    inset 0 4px #ffdae6,
+    0 3px var(--ink);
+}
+.at-grid {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(12, 1fr);
+  cursor: crosshair;
+  aspect-ratio: 1;
+  touch-action: none;
+  background: #fffdfa;
+  border-radius: 10px;
+  overflow: hidden;
+  outline: 2px solid var(--ink);
+}
+.at-grid [role="row"] {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+}
+.at-grid [role="gridcell"] {
+  border-radius: 2px;
+  box-shadow:
+    inset 0 0 0 0.6px #75465c20,
+    inset 0 -2px #7529580d;
+}
+.at-grid [role="row"]:nth-child(odd) > :nth-child(odd),
+.at-grid [role="row"]:nth-child(even) > :nth-child(even) {
+  background: #fbefe6;
+}
+.at-grid[data-mirror="true"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 2px dashed #ca377b;
+  pointer-events: none;
+}
+.Atelier button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-width: 2px;
+  border-radius: 15px;
+  font-size: 15px;
+  padding: 7px 3px 9px;
+  min-width: 0;
+  gap: 4px;
+  box-shadow:
+    inset 0 -4px #ffd6bf,
+    0 2px var(--ink);
+}
+.Atelier button:hover {
+  transform: translateY(-1px);
+}
+.Atelier button:active {
+  transform: translateY(2px);
+}
+.Atelier button:disabled {
+  opacity: 0.5;
+  cursor: default;
+  transform: none;
+}
+.Atelier button:focus-visible,
+.at-grid:focus-visible .at-cursor {
+  outline: 3px solid #096496;
+  outline-offset: 2px;
+}
+.at-grid:focus-visible .at-cursor {
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 5px white;
+  z-index: 1;
+}
+.Atelier button[aria-pressed="true"] {
+  background: #90ebd5;
+  box-shadow:
+    inset 0 -4px #4ec4a7,
+    0 2px var(--ink);
+}
+.Atelier svg {
+  width: 28px;
+  height: 28px;
+}
+.at-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 7px;
+}
+.at-history button {
+  font-size: 13px;
+  gap: 2px;
+}
+.at-history svg {
+  width: 22px;
+  height: 22px;
+}
+.at-tabs {
+  background: #ffdfdb;
+  padding: 4px;
+  border-radius: 18px;
+}
+.at-tabs button {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+.at-tabs button[aria-pressed="true"] {
+  background: #ffb0ca;
+  border-color: var(--ink);
+  box-shadow:
+    inset 0 -4px #f089ab,
+    0 2px var(--ink);
+}
+.at-tray {
+  align-content: center;
+  min-height: 226px;
+  background: #ffe8d9;
+  padding: 12px;
+  border-radius: 20px;
+}
+.at-inks,
+.at-samples {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.at-inks button {
+  padding: 0;
+  background: var(--at-ink);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+  box-shadow:
+    inset 0 -5px #41142e27,
+    0 2px var(--ink);
+}
+.at-inks button::before {
+  content: "";
+  position: absolute;
+  width: 25%;
+  height: 12%;
+  border-radius: 100%;
+  top: 16%;
+  left: 19%;
+  background: #ffffffbd;
+  transform: rotate(-30deg);
+}
+.at-inks button[aria-pressed="true"] {
+  background: var(--at-ink);
+  box-shadow:
+    inset 0 -5px #41142e27,
+    0 0 0 2px #fff,
+    0 0 0 4px #bc3865;
+}
+.at-inks button[aria-pressed="true"]::after {
+  content: "";
+  width: 38%;
+  height: 19%;
+  border: solid white;
+  border-width: 0 0 4px 4px;
+  transform: translateY(-10%) rotate(-46deg);
+  filter: drop-shadow(0 1px 1px #4a2935);
+}
+.at-samples {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.at-samples svg,
+.at-detail svg {
+  width: 100%;
+  height: clamp(32px, 6vw, 56px);
+}
+.at-slots {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.at-slots button {
+  height: 68px;
+}
+.at-detail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.at-detail svg {
+  width: 64px;
+}
+.at-help {
+  font-size: 13px;
+  font-weight: bold;
+  text-align: center;
+  color: #86405a;
+  line-height: 1.22;
+}
+.at-output button {
+  background: #ffe69c;
+  box-shadow:
+    inset 0 -4px #ffba7f,
+    0 2px var(--ink);
+}
+.at-output button[aria-pressed="true"] {
+  background: #f8c9e3;
+  box-shadow:
+    inset 0 -4px #e990ae,
+    0 2px var(--ink);
+}
+.Atelier .at-club {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding: 4px 0;
+}
+@media (max-width: 700px) and (min-height: 680px), (max-width: 519px) {
+  dialog[data-view="Atelier"] {
+    --at-pad: 12px;
+    --at-gap: 9px;
+    width: min(96vw, 412px);
+    border-radius: 24px;
+  }
+  .Atelier {
+    grid-template-columns: 1fr;
+    gap: var(--at-gap);
+  }
+  .at-mat {
+    width: min(100%, 38dvh, calc(96dvh - 496px));
+    margin: auto;
+    padding: 8px;
+  }
+  .at-tray {
+    min-height: 0;
+    padding: 10px;
+  }
+  .at-inks,
+  .at-samples {
+    gap: 7px;
+  }
+  .at-inks button {
+    width: min(100%, 5.1dvh);
+    justify-self: center;
+  }
+  .at-samples svg,
+  .at-detail svg {
+    height: 5dvh;
+  }
+  .at-slots button {
+    height: 6dvh;
+  }
+  .at-tabs {
+    padding: 2px;
+  }
+  .at-tabs button {
+    padding: 6px 1px;
+  }
+  .Atelier .at-club {
+    padding: 2px;
+  }
+  .at-history svg {
+    height: 18px;
+    width: 18px;
+  }
+}
+@media (max-height: 794px), (max-width: 380px) {
+  dialog[data-view="Atelier"] {
+    --at-pad: 9px;
+    --at-gap: 8px;
+  }
+  dialog[data-view="Atelier"] #heading {
+    font-size: 20px;
+    margin-bottom: 3px;
+  }
+  dialog[data-view="Atelier"] #heading svg {
+    height: 28px;
+    width: 28px;
+  }
+  dialog[data-view="Atelier"] #heading button {
+    width: 34px;
+    padding: 0;
+  }
+  .Atelier button {
+    font-size: 13px;
+    padding: 5px 1px 7px;
+    gap: 1px;
+    border-radius: 12px;
+  }
+  .at-tray {
+    padding: 7px;
+  }
+  .at-help {
+    font-size: 12px;
+  }
+  .at-detail svg,
+  .at-samples svg {
+    height: 42px;
+  }
+  .at-slots button {
+    height: 54px;
+  }
+  .at-tools svg,
+  .at-output svg {
+    width: 20px;
+    height: 20px;
+  }
+  .at-history button {
+    font-size: 12px;
+  }
+  .at-history svg {
+    width: 16px;
+    height: 16px;
+  }
+  .at-mat {
+    padding: 6px;
+    border-radius: 16px;
+  }
+  .at-inks button {
+    border-radius: 50%;
+  }
+  .at-row {
+    gap: 5px;
+  }
+}
+@media (max-width: 519px) and (max-height: 670px) {
+  .at-samples svg,
+  .at-detail svg {
+    height: 28px;
+  }
+  .at-slots button {
+    height: 40px;
+  }
+}
+@media (min-width: 520px) and (max-height: 679px) {
+  dialog[data-view="Atelier"] {
+    --at-pad: 8px;
+    --at-gap: 7px;
+    max-height: 97dvh;
+    width: min(97vw, 720px, calc(81dvh + 364px));
+    border-radius: 20px;
+  }
+  .Atelier {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .at-mat {
+    width: min(100%, calc(96dvh - 117px));
+    margin: auto;
+  }
+  .at-tray {
+    min-height: 0;
+  }
+  .at-inks button {
+    width: min(100%, 8.5dvh);
+    justify-self: center;
+  }
+  .at-inks {
+    gap: 7px 4px;
+  }
+  .at-samples svg,
+  .at-detail svg {
+    height: 9dvh;
+  }
+  .at-slots button {
+    height: 12dvh;
+  }
+  .at-tabs {
+    padding: 0;
+  }
+  .at-help {
+    font-size: 11px;
+  }
+  .Atelier .at-club {
+    padding: 0;
+  }
+}
+@media (min-width: 520px) and (max-height: 380px) {
+  .at-history svg,
+  .at-tools svg {
+    display: none;
+  }
+  .at-output svg {
+    width: 16px;
+    height: 16px;
+  }
+  .Atelier button {
+    padding-block: 4px 6px;
+  }
+  .at-easel,
+  .at-desk,
+  .at-tray {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 519px) and (max-height: 794px),
+  (min-height: 680px) and (max-height: 794px) and (max-width: 700px) {
+  .Atelier .at-club {
+    position: absolute;
+    right: 56px;
+    top: 10px;
+    z-index: 4;
+    padding: 6px;
+  }
+  .at-mat {
+    width: max(156px, min(100%, 38dvh, calc(96dvh - 383px)));
+  }
+}
+@media (max-width: 519px) and (max-height: 600px) {
+  .at-mat {
+    width: max(156px, min(100%, calc(96dvh - 345px)));
+  }
+  .at-easel,
+  .at-desk,
+  .at-tray,
+  .Atelier {
+    gap: 6px;
+  }
+  .Atelier button {
+    padding-block: 4px 6px;
+  }
+}
